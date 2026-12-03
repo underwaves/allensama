@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Allensama Café - ระบบจัดการหลังบ้าน (Admin)</title>
+  
+  <!-- Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=2.5.3">
+</head>
+<body>
+
+  <!-- Dreamy Glowing Ambient Orbs (แสงฟุ้งๆ ชมพู-เหลือง) -->
+  <div class="dreamy-glow-layer" id="dreamyGlowLayer">
+    <div class="glow-orb orb-pink-1"></div>
+    <div class="glow-orb orb-yellow-1"></div>
+    <div class="glow-orb orb-pink-2"></div>
+    <div class="glow-orb orb-yellow-2"></div>
+  </div>
+
+  <!-- PIN Security Login Gate -->
+  <div class="pin-login-gate" id="pinLoginGate">
+    <div class="pin-login-card">
+      <div class="pin-mascot">
+        <img src="assets/images/decor/decor-chef-cherry.png" alt="Allensama Mascot" style="width: 100%; height: 100%;">
+      </div>
+      <h2 style="font-family: 'Prompt', sans-serif; font-size: 1.6rem; font-weight: 700; color: #322521; margin-bottom: 4px;">
+        Allensama Café Admin
+      </h2>
+      <p style="font-size: 0.88rem; color: #8D5B4C;">กรุณากรอกรหัส PIN เพื่อเข้าสู่ระบบหลังบ้าน</p>
+      
+      <form id="pinLoginForm" onsubmit="return false;" style="width: 100%;">
+        <div style="position: relative; width: 100%; margin: 16px 0 10px;">
+          <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" class="pin-input" id="adminPinInput" placeholder="••••" autocomplete="current-password" style="margin: 0; padding-right: 48px;">
+          <button type="button" id="btnTogglePinVisibility" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 1.15rem; color: #8D5B4C; cursor: pointer; padding: 6px;" title="แสดง/ซ่อนรหัสผ่าน">
+            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+        <div id="pinErrorMsg" style="color: #EF476F; font-size: 0.85rem; margin-bottom: 14px; min-height: 20px;"></div>
+
+        <button type="submit" class="adm-btn adm-btn-primary" style="width: 100%; padding: 12px;" id="btnPinSubmit">
+          <i class="fa-solid fa-key"></i> เข้าสู่ระบบ (Sign In)
+        </button>
+      </form>
+
+      <div style="margin-top: 18px; font-size: 0.82rem; color: #8D5B4C;">
+        🔒 กรุณากรอกรหัส PIN ประจำตัวแอดมินเพื่อจัดการข้อมูล
+      </div>
+      <p style="max-width: 320px; margin: 10px auto 0; font-size: 0.74rem; line-height: 1.5; color: #8D756A;">
+        ระบบหลังบ้านได้รับการรักษาความปลอดภัยระดับเซิร์ฟเวอร์ (Cloudflare Encryption & Anti-Brute Force Protection)
+      </p>
+      <div style="margin-top: 14px;">
+        <a href="index.html" style="font-size: 0.85rem; color: #8D5B4C; text-decoration: none;">
+          <i class="fa-solid fa-arrow-left"></i> กลับไปยังหน้าเว็บหลัก
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Main Layout -->
+  <div class="admin-wrapper" id="adminWrapper" style="display: none;">
+    
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-icon">
+          <img id="adminSidebarMascotImg" src="assets/images/decor/decor-chef-cherry.png" alt="Allensama Cat">
+        </div>
+        <div class="admin-brand-text">
+          <h2>Allen<span>sama</span></h2>
+          <span class="admin-badge-role"><i class="fa-solid fa-crown"></i> อัลเลนซัง (Admin)</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <ul class="admin-nav">
+        <li>
+          <button class="admin-tab-btn active" data-tab="overview">
+            <i class="fa-solid fa-chart-pie"></i> ภาพรวมร้านค้า
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="queue">
+            <i class="fa-solid fa-clipboard-list"></i> จัดการคิวงาน
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="menu">
+            <i class="fa-solid fa-mug-hot"></i> ราคา & เมนูวาด
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="gallery">
+            <i class="fa-solid fa-images"></i> แกลเลอรีผลงาน
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="loyalty">
+            <i class="fa-solid fa-stamp"></i> บัตรสะสมแสตมป์
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="customize">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> สไตล์หลังบ้าน
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="backup">
+            <i class="fa-solid fa-cloud-arrow-down"></i> สำรอง & ส่งออก
+          </button>
+        </li>
+      </ul>
+
+      <!-- Sidebar Bottom Action -->
+      <div class="admin-sidebar-footer">
+        <div class="admin-sync-live-badge" title="ระบบซิงก์ข้อมูลขึ้นคลาวด์ให้อัตโนมัติทุกครั้งที่มีการแก้ไข">
+          <span class="sync-dot-live"></span> <span>ซิงก์คลาวด์อัตโนมัติ (Live)</span>
+        </div>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-sidebar-action btn-view-site" title="ดูหน้าเว็บ Allensama">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>ดูหน้าเว็บ</span>
+        </a>
+        <button class="btn-sidebar-action btn-admin-logout" id="btnLogout" type="button" title="ออกจากระบบ">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>ออกจากระบบ</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      
+      <!-- ==========================================
+           TAB 1: OVERVIEW
+           ========================================== -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>ภาพรวม & จัดการร้านค้า ☕</h1>
+            <p>ยินดีต้อนรับกลับค่ะ อัลเลนซัง ตรวจสอบสถิติและอัปเดตสถานะร้านค้าได้ที่นี่</p>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="stats-cards-grid">
+          <div class="metric-card">
+            <div class="metric-icon-box pink">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="metric-info">
+              <h3>คิวงานทั้งหมด</h3>
+              <div class="metric-num" id="admMetricTotalQ">0</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box yellow">
+              <i class="fa-solid fa-paintbrush"></i>
+            </div>
+            <div class="metric-info">
+              <h3>กำลังดำเนินงาน</h3>
+              <div class="metric-num" id="admMetricDoingQ">0</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box green">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="metric-info">
+              <h3>เสร็จสิ้นแล้ว</h3>
+              <div class="metric-num" id="admMetricDoneQ">0</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box blue">
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <div class="metric-info">
+              <h3>เมนูคอมมิชชั่น</h3>
+              <div class="metric-num" id="admMetricMenuCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store Status & Welcome Note Settings -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-store" style="color: var(--adm-pink-accent);"></i> สถานะร้าน & ข้อความต้อนรับ
+            </h3>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <label style="font-size: 0.9rem; font-weight: 600; cursor: pointer;">
+                <input type="checkbox" id="shopIsOpenToggle" style="width: 18px; height: 18px; vertical-align: middle; accent-color: var(--adm-pink-accent);"> 
+                เปิดรับงานปกติ
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">ชื่อร้าน:</label>
+              <input type="text" class="form-input" id="shopNameInput">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ชื่อเจ้าของร้าน (แสดงบนเว็บ):</label>
+              <input type="text" class="form-input" id="shopOwnerInput">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">ข้อความป้ายสถานะบน Navbar:</label>
+              <input type="text" class="form-input" id="shopBadgeInput">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">ข้อความแนะนำตัวบนกระดานคาเฟ่ (Welcome Note):</label>
+              <textarea rows="3" class="form-textarea" id="shopWelcomeQuote"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Facebook Handle:</label>
+              <input type="text" class="form-input" id="contactFb">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Instagram Handle:</label>
+              <input type="text" class="form-input" id="contactIg">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">X (Twitter) Handle:</label>
+              <input type="text" class="form-input" id="contactX">
+            </div>
+          </div>
+
+          <div style="text-align: right; margin-top: 14px;">
+            <button class="adm-btn adm-btn-primary" id="btnSaveShop">
+              <i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่าร้านค้า
+            </button>
+          </div>
+        </div>
+
+        <!-- Mascot & Speech Bubble Settings (จัดการมาสคอตน้องแมว & บอลลูนคำพูด) -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-cat" style="color: var(--adm-pink-accent);"></i> จัดการมาสคอตน้องแมว & บอลลูนคำพูด 🐾
+            </h3>
+            <span style="font-size: 0.82rem; color: var(--adm-coffee-soft);">เปลี่ยนรูปน้องแมวและข้อความที่น้องพูดบนหน้าเว็บได้เอง</span>
+          </div>
+
+          <!-- Mascot Image Upload & Preview -->
+          <div class="adm-dropzone" id="shopMascotDropZone" title="คลิกเพื่อเลือกไฟล์ หรือลากรูปมาวางตรงนี้" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; padding: 18px; background: rgba(255, 255, 255, 0.95); border-radius: 18px; border: 2px dashed #FFD1DC;">
+            <div style="width: 110px; height: 110px; border-radius: 50%; overflow: hidden; background: #FFF; border: 3px solid #FFB7C5; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(255, 141, 161, 0.25); flex-shrink: 0; pointer-events: none;">
+              <img id="shopMascotImgPreview" src="assets/images/decor/decor-chef-cherry.png" alt="Mascot Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+            <div style="flex-grow: 1;">
+              <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--adm-coffee-dark); margin: 0 0 6px 0;">รูปภาพมาสคอตประจำร้าน</h4>
+              <p style="font-size: 0.85rem; color: var(--adm-coffee-soft); margin: 0 0 8px 0;">อัปโหลดรูปภาพน้องแมวหรือตัวละครของคุณจากเครื่อง (PNG พื้นหลังใส, JPG, WebP) หรือใส่เป็น URL</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <label class="adm-btn adm-btn-yellow" style="padding: 7px 16px; font-size: 0.85rem; cursor: pointer; margin: 0;">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> เลือกรูปมาสคอตใหม่จากเครื่อง
+                  <input type="file" id="shopMascotFileInput" accept="image/*" style="display: none;">
+                </label>
+                <button type="button" class="adm-btn adm-btn-outline" style="padding: 7px 14px; font-size: 0.85rem;" id="btnResetMascotImg">
+                  <i class="fa-solid fa-rotate-left"></i> รูปเดิม (น้องครีมมี่)
+                </button>
+              </div>
+
+              <!-- Quick Mascot Presets -->
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center;">
+                <span style="font-size: 0.78rem; font-weight: 600; color: #8D5B4C;">🐾 มาสคอตแนะนำ:</span>
+                <button type="button" class="adm-chip-btn mascot-preset-btn" data-img="assets/images/decor/mascot-walking-cookie.png" data-name="น้องแมวอบขนมปลา (Creamy Baker)">
+                  🐾 น้องแมวถือขนมปลา
+                </button>
+                <button type="button" class="adm-chip-btn mascot-preset-btn" data-img="assets/images/decor/decor-chef-cherry.png" data-name="เชฟครีมมี่ &amp; โรลเค้ก">
+                  🍒 เชฟเชอร์รี่ &amp; โรลเค้ก
+                </button>
+                <button type="button" class="adm-chip-btn mascot-preset-btn" data-img="assets/images/decor/decor-chef-cookies.png" data-name="เชฟคุกกี้อบสด">
+                  🍰 เชฟถาดคุกกี้
+                </button>
+                <button type="button" class="adm-chip-btn mascot-preset-btn" data-img="assets/images/decor/decor-chef-running.png" data-name="น้องแมวเสิร์ฟด่วน">
+                  🏃 น้องแมววิ่งเสิร์ฟ
+                </button>
+              </div>
+              <div class="adm-dropzone-hint" style="justify-content: flex-start;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> ลากรูปมาวางตรงนี้ หรือคลิกที่กล่องเพื่อเลือกไฟล์ (บีบอัดให้อัตโนมัติ &amp; เบามาก)
+              </div>
+              <div id="mascotCompressStatus" class="adm-compress-badge" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">หรือระบุ Path รูปภาพ / URL มาสคอต:</label>
+              <input type="text" class="form-input" id="shopMascotUrl" placeholder="assets/images/decor/decor-chef-cherry.png หรือ URL...">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ชื่อมาสคอต (Mascot Name):</label>
+              <input type="text" class="form-input" id="shopMascotName" placeholder="เช่น น้องครีมมี่ (Creamy-chan)">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-shapes" style="color: var(--adm-pink-accent);"></i> รูปทรงการแสดงผลมาสคอตบนหน้าเว็บ:
+              </label>
+              <select class="form-select" id="shopMascotShape" style="max-width: 460px;">
+                <option value="auto">✨ อัตโนมัติ (ตัดขอบกลมมนทันทีหากภาพมีพื้นหลัง / ปล่อยใสเมื่อเป็น PNG)</option>
+                <option value="circle">⚪ ตัดขอบกลมมนเสมอ (Circular Badge)</option>
+                <option value="free">🐾 ลอยอิสระแบบสติกเกอร์ (สำหรับภาพ PNG พื้นหลังใส)</option>
+              </select>
+              <small style="color: var(--adm-coffee-soft); font-size: 0.8rem; display: block; margin-top: 5px;">
+                💡 หากคุณอัปโหลดภาพวาดหรือรูปถ่ายที่มีพื้นหลัง ระบบจะตัดขอบเป็นวงกลมมนสวยงามให้อัตโนมัติค่ะ
+              </small>
+            </div>
+          </div>
+
+          <!-- Speech Bubble Quotes -->
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <span>💬 คำพูดในบอลลูนคำพูดของน้องแมว (พิมพ์บรรทัดละ 1 ข้อความ):</span>
+              <span style="font-size: 0.78rem; font-weight: normal; color: var(--adm-pink-accent);">หมุนเวียนพูดอัตโนมัติบนหน้าแรก & เมื่อลูกค้าคลิก</span>
+            </label>
+            <textarea rows="6" class="form-textarea" id="shopMascotQuotes" placeholder="ยินดีต้อนรับสู่ Allensama Studio ค่า ☕✨&#10;แวะจิบกาแฟอุ่น ๆ แล้วชมตัวอย่างผลงานก่อนได้เลยนะคะ ♡&#10;วันนี้รับเป็น Chibi Frappe หรือภาพวาด Portrait ดีคะ 🍰&#10;สามารถเช็กคิวงานและระยะเวลาเสิร์ฟที่บอร์ดด้านล่างได้เลยค่ะ 🐾&#10;ปรึกษาบรีฟหรือโทนสีที่ชอบ ทักแชทหาอัลเลนซังได้เสมอนะคะ ✨&#10;พร้อมสร้างสรรค์ผลงานภาพวาดที่ตรงใจคุณที่สุดค่ะ 🎨" style="line-height: 1.6; font-size: 0.9rem;"></textarea>
+          </div>
+
+          <div style="text-align: right; margin-top: 16px;">
+            <button class="adm-btn adm-btn-primary" id="btnSaveMascot">
+              <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูลมาสคอต & คำพูด
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Café Music & YouTube BGM Settings -->
+        <div class="admin-card" style="margin-top: 24px;">
+          <div class="admin-card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-music" style="color: var(--adm-pink-accent);"></i> จัดการเพลงประกอบร้าน (Café BGM & ลิงก์ YouTube) ☕🎵
+            </h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="bgmEnabledToggle" checked>
+              <span class="toggle-slider"></span>
+              <span style="margin-left: 10px; font-weight: 600; font-size: 0.9rem; color: #4A332D;">เปิดใช้งานเพลงประจำร้าน</span>
+            </label>
+          </div>
+
+          <p style="font-size: 0.88rem; color: #8D5B4C; margin-bottom: 18px; line-height: 1.6;">
+            เลือกเพลงหรือเพลย์ลิสต์ที่คุณชอบจาก YouTube มาเป็นเสียงเพลงบรรเลงคลอเบา ๆ สไตล์คาเฟ่ สร้างบรรยากาศอบอุ่นให้ลูกค้าที่แวะเข้ามาชมร้าน Allensama ค่ะ
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">
+                ลิงก์เพลงจาก YouTube (YouTube Video URL หรือ Video ID):
+              </label>
+              <div style="display: flex; gap: 10px;">
+                <input type="text" class="form-input" id="bgmYoutubeUrl" placeholder="เช่น https://www.youtube.com/watch?v=jfKfPfyJRdk หรือ https://youtu.be/..." style="flex: 1;">
+                <button type="button" class="adm-btn adm-btn-yellow" id="btnPreviewBgm" style="white-space: nowrap;">
+                  <i class="fa-solid fa-play"></i> ทดลองฟัง
+                </button>
+              </div>
+
+              <!-- Quick Presets -->
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center;">
+                <span style="font-size: 0.78rem; font-weight: 600; color: #8D5B4C;">☕ เพลงแนะนำ:</span>
+                <button type="button" class="adm-chip-btn bgm-preset-btn" data-url="https://www.youtube.com/watch?v=jfKfPfyJRdk" data-title="Café Lofi Hip Hop ☕">
+                  ☕ Café Lofi Radio
+                </button>
+                <button type="button" class="adm-chip-btn bgm-preset-btn" data-url="https://www.youtube.com/watch?v=7NOSDKb0HlU" data-title="Cozy Café Lofi 🌸">
+                  🌸 Cozy Café Lofi
+                </button>
+                <button type="button" class="adm-chip-btn bgm-preset-btn" data-url="https://www.youtube.com/watch?v=Dx5qFachd3A" data-title="Sweet Bakery Café Jazz 🍰">
+                  🍰 Sweet Bakery Jazz
+                </button>
+                <button type="button" class="adm-chip-btn bgm-preset-btn" data-url="https://www.youtube.com/watch?v=5yx6BWlEVcY" data-title="Chillhop Café Beats 🐾">
+                  🐾 Chillhop Beats
+                </button>
+              </div>
+
+              <!-- Live Detected Video Badge -->
+              <div id="bgmDetectedBadge" style="margin-top: 10px; font-size: 0.82rem; color: #6B4423; display: flex; align-items: center; gap: 8px;">
+                <span class="admin-badge-role" style="background:#FFF0F4; border-color:#FFB7C5; font-size: 0.75rem;"><i class="fa-brands fa-youtube" style="color:#FF0000;"></i> ตรวจพบรหัส: <strong id="bgmDetectedId">jfKfPfyJRdk</strong></span>
+                <span style="color: #8D5B4C;" id="bgmValidStatus">พร้อมใช้งาน</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ชื่อเพลง / ข้อความแสดงบนเครื่องเล่น (BGM Title):</label>
+              <input type="text" class="form-input" id="bgmTitleInput" placeholder="เช่น Allensama Café Lofi BGM ☕✨">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                ระดับเสียงเริ่มต้น (Default Volume): <span id="bgmVolumeLabel" style="font-weight: 700; color: #E24B70;">50%</span>
+              </label>
+              <input type="range" min="5" max="100" step="5" class="form-range" id="bgmVolumeSlider" value="50" style="width: 100%; margin-top: 8px; accent-color: #FF708F;">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 6px;">
+              <input type="checkbox" id="bgmAutoplayToggle" checked style="width: 18px; height: 18px; accent-color: #FF708F; cursor: pointer;">
+              <label for="bgmAutoplayToggle" style="font-size: 0.88rem; color: #4A332D; cursor: pointer; user-select: none;">
+                เริ่มเล่นเพลงอัตโนมัติเมื่อลูกค้าคลิกที่ส่วนใดก็ได้บนหน้าเว็บ (Autoplay on first interaction)
+              </label>
+            </div>
+          </div>
+
+          <div style="text-align: right; margin-top: 16px; border-top: 1.5px dashed #FFE4E9; padding-top: 14px;">
+            <button class="adm-btn adm-btn-primary" id="btnSaveBgm">
+              <i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่าเพลง
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 2: QUEUE MANAGEMENT
+           ========================================== -->
+      <section class="tab-panel" id="tab-queue">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>จัดการสถานะคิวงาน 📋</h1>
+            <p>เพิ่มคิวงานใหม่ อัปเดตความคืบหน้า หรือเปลี่ยนสถานะส่งมอบงาน</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" id="btnOpenAddQueue">
+            <i class="fa-solid fa-plus"></i> เพิ่มคิวงานใหม่
+          </button>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-table-mobile-hint">
+            <i class="fa-solid fa-arrows-left-right"></i> ปัดซ้าย-ขวาบนตารางเพื่อดูความคืบหน้าและปุ่มจัดการ
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>รหัสคิว</th>
+                  <th>ชื่อลูกค้า</th>
+                  <th>ประเภทงาน</th>
+                  <th>สถานะ</th>
+                  <th>ความคืบหน้า</th>
+                  <th>วันที่จอง</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admQueueTbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 3: MENU & PRICING
+           ========================================== -->
+      <section class="tab-panel" id="tab-menu">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>จัดการราคา & เมนูคอมมิชชั่น ☕</h1>
+            <p>แก้ไขราคาจริง เพิ่มเมนูวาดใหม่ ปรับแต่งรายละเอียด หรือลบเมนูได้ทันที</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="adm-btn adm-btn-yellow" id="btnOpenAddMenu">
+              <i class="fa-solid fa-plus"></i> เพิ่มเมนูคอมมิชชั่นใหม่
+            </button>
+            <button class="adm-btn adm-btn-primary" id="btnSaveMenu">
+              <i class="fa-solid fa-floppy-disk"></i> บันทึกราคาทั้งหมด
+            </button>
+          </div>
+        </div>
+
+        <div id="admMenuList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 4: GALLERY MANAGEMENT
+           ========================================== -->
+      <section class="tab-panel" id="tab-gallery">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>จัดการแกลเลอรีผลงาน 🎨</h1>
+            <p>เพิ่มผลงานวาดใหม่ แก้ไขภาพ/หมวดหมู่/ชื่อเรื่อง หรือลบผลงานได้ทันที</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" id="btnOpenAddGal">
+            <i class="fa-solid fa-plus"></i> เพิ่มภาพผลงานใหม่
+          </button>
+        </div>
+
+        <div class="admin-card">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;" id="admGalleryGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 5: LOYALTY CARDS (บัตรสะสมแสตมป์)
+           ========================================== -->
+      <section class="tab-panel" id="tab-loyalty">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>จัดการบัตรสะสมแสตมป์ (Loyalty Cards) 🐾</h1>
+            <p>ประทับตราอุ้งเท้าแมวให้ลูกค้า เพิ่ม/ลดแสตมป์ หรือออกบัตรสะสมความสุขใบใหม่ได้ทันที</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="adm-btn adm-btn-yellow" id="btnSyncQueueToLoyalty" title="ดึงรายชื่อลูกค้าทุกคนในคิวงานมาสร้างบัตรสะสมแต้มให้อัตโนมัติ">
+              <i class="fa-solid fa-arrows-rotate"></i> ดึงลูกค้าจากคิวงานทั้งหมด
+            </button>
+            <button class="adm-btn adm-btn-primary" id="btnOpenAddLoyalty">
+              <i class="fa-solid fa-plus"></i> ออกบัตรสะสมใหม่
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Cards for Loyalty -->
+        <div class="stats-cards-grid" style="margin-bottom: 24px;">
+          <div class="metric-card">
+            <div class="metric-icon-box pink">
+              <i class="fa-solid fa-stamp"></i>
+            </div>
+            <div class="metric-info">
+              <h3>บัตรสะสมทั้งหมด</h3>
+              <div class="metric-num" id="admMetricTotalLoyalty">0</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box yellow">
+              <i class="fa-solid fa-paw"></i>
+            </div>
+            <div class="metric-info">
+              <h3>กำลังสะสมอยู่</h3>
+              <div class="metric-num" id="admMetricActiveLoyalty">0</div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon-box green">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div class="metric-info">
+              <h3>ครบ 10 ดวงแล้ว (รับฟรี)</h3>
+              <div class="metric-num" id="admMetricCompletedLoyalty">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="admin-card" style="padding: 16px 20px; margin-bottom: 20px;">
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div style="flex-grow: 1; min-width: 240px; position: relative;">
+              <input type="text" class="form-input" id="searchLoyaltyInput" placeholder="🔍 ค้นหาชื่อลูกค้า หรือช่องทางติดต่อ..." style="padding-left: 16px;">
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="loyaltyFilterGroup">
+              <button class="adm-btn adm-btn-secondary active" data-loyalty-filter="all" style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-layer-group"></i> ทั้งหมด
+              </button>
+              <button class="adm-btn adm-btn-secondary" data-loyalty-filter="active" style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-paw"></i> กำลังสะสม
+              </button>
+              <button class="adm-btn adm-btn-secondary" data-loyalty-filter="completed" style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-gift"></i> ครบ 10 ดวง
+              </button>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--adm-coffee-soft);">
+              💡 <b>Tip:</b> คลิกที่ช่องแสตมป์ 1-10 บนการ์ด เพื่อกำหนดแต้มโดยตรงได้ทันทีค่ะ
+            </span>
+          </div>
+        </div>
+
+        <!-- Loyalty Cards List -->
+        <div id="admLoyaltyList" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 5: BACKUP & EXPORT
+           ========================================== -->
+      <section class="tab-panel" id="tab-backup">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>สำรองข้อมูล & ส่งออกไฟล์ 💾</h1>
+            <p>ดาวน์โหลดไฟล์ข้อมูลไปเซฟถาวร หรือคัดลอกข้อมูล JSON</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-download" style="color: var(--adm-pink-accent);"></i> ส่งออกไฟล์ data.js (สำหรับอัปเดตเว็บจริง)
+            </h3>
+          </div>
+          <p style="font-size: 0.92rem; color: #8D5B4C; margin-bottom: 14px; line-height: 1.6;">
+            รูปภาพทั้งหมดที่คุณอัปโหลด (ผ่านการบีบอัดความละเอียดสูงแต่อัตราส่วนไฟล์เบามาก) และข้อมูลเมนู/คิวงาน จะถูกรวบรวมไว้ที่นี่ เมื่อกดดาวน์โหลดจะได้ไฟล์ <code>data.js</code> ที่สมบูรณ์ 100% สำหรับนำไปอัปเดตขึ้น Cloudflare Pages เพื่อให้ทุกคนบนอินเทอร์เน็ตมองเห็นผลงานใหม่ของคุณถาวรค่ะ
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="adm-btn adm-btn-primary" id="btnExportData">
+              <i class="fa-solid fa-file-arrow-down"></i> ดาวน์โหลด data.js ฉบับอัปเดต
+            </button>
+            <button class="adm-btn adm-btn-yellow" id="btnCopyJson">
+              <i class="fa-solid fa-copy"></i> คัดลอกข้อมูล JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-key" style="color: var(--adm-pink-accent);"></i> ความปลอดภัย & PIN
+            </h3>
+          </div>
+          <p style="font-size: 0.92rem; color: #8D5B4C; margin-bottom: 16px;">
+            เปลี่ยนรหัสผ่าน PIN สำหรับเข้าสู่ระบบหลังบ้าน
+          </p>
+          <button class="adm-btn adm-btn-outline" id="btnChangePin">
+            <i class="fa-solid fa-lock"></i> เปลี่ยนรหัส PIN หลังบ้าน
+          </button>
+        </div>
+
+        <div class="admin-card" style="border-color: #FFA8A8;">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title" style="color: #EF476F;">
+              <i class="fa-solid fa-triangle-exclamation"></i> รีเซ็ตข้อมูลกลับค่าเริ่มต้น
+            </h3>
+          </div>
+          <p style="font-size: 0.92rem; color: #8D5B4C; margin-bottom: 16px;">
+            หากต้องการลบการแก้ไขทั้งหมดและย้อนกลับไปใช้ข้อมูลดั้งเดิมของระบบ
+          </p>
+          <button class="adm-btn adm-btn-danger" id="btnResetData">
+            <i class="fa-solid fa-rotate-left"></i> รีเซ็ตเป็นข้อมูลเริ่มต้น
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 6: CUSTOMIZE ADMIN (แต่งหน้าหลังบ้าน)
+           ========================================== -->
+      <section class="tab-panel" id="tab-customize">
+        <div class="admin-header-row">
+          <div class="admin-title-group">
+            <h1>ปรับแต่งดีไซน์หลังบ้าน (Admin Theme & Style)</h1>
+            <p>เลือกโทนสี ระดับความนุ่มนวล และข้อมูลโปรไฟล์แอดมินได้ตามความต้องการค่ะ</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="adm-btn adm-btn-outline" id="btnResetAdminStyle">
+              <i class="fa-solid fa-rotate-left"></i> คืนค่าเดิม
+            </button>
+            <button class="adm-btn adm-btn-primary" id="btnSaveAdminStyle">
+              <i class="fa-solid fa-floppy-disk"></i> บันทึกสไตล์หลังบ้าน
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Color Palette Presets -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-palette" style="color: var(--adm-pink-accent);"></i> 1. เลือกธีมสีของหน้าหลังบ้าน (Color Scheme)
+            </h3>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--adm-coffee-soft);">
+            คลิกเลือกโทนสีที่ต้องการได้เลย หน้าจอจะเปลี่ยนสีให้ทันทีค่ะ:
+          </p>
+
+          <div class="theme-swatch-grid">
+            <!-- Swatch 1: Pastel Pink-Yellow (Default) -->
+            <div class="theme-swatch-item active" data-theme-val="default">
+              <div class="swatch-circles">
+                <span class="swatch-dot" style="background: #FFB7C5;"></span>
+                <span class="swatch-dot" style="background: #FFEAA7;"></span>
+                <span class="swatch-dot" style="background: #FFFDF9;"></span>
+              </div>
+              <div class="theme-swatch-title">ชมพู-เหลืองพาสเทล</div>
+              <span style="font-size: 0.72rem; color: #8D5B4C;">(ธีมหลัก Cute Café)</span>
+            </div>
+
+            <!-- Swatch 2: Strawberry Milk -->
+            <div class="theme-swatch-item" data-theme-val="strawberry-milk">
+              <div class="swatch-circles">
+                <span class="swatch-dot" style="background: #FF8DA1;"></span>
+                <span class="swatch-dot" style="background: #FF5376;"></span>
+                <span class="swatch-dot" style="background: #FFF0F5;"></span>
+              </div>
+              <div class="theme-swatch-title">สตรอว์เบอร์รี่มิลค์</div>
+              <span style="font-size: 0.72rem; color: #8D5B4C;">(ชมพูหวานฉ่ำ)</span>
+            </div>
+
+            <!-- Swatch 3: Vanilla Butter -->
+            <div class="theme-swatch-item" data-theme-val="vanilla-butter">
+              <div class="swatch-circles">
+                <span class="swatch-dot" style="background: #FFEAA7;"></span>
+                <span class="swatch-dot" style="background: #FFD166;"></span>
+                <span class="swatch-dot" style="background: #FFFDF0;"></span>
+              </div>
+              <div class="theme-swatch-title">วานิลลาบัตเตอร์</div>
+              <span style="font-size: 0.72rem; color: #8D5B4C;">(เหลืองครีมเนยอบอุ่น)</span>
+            </div>
+
+            <!-- Swatch 4: Matcha Cream -->
+            <div class="theme-swatch-item" data-theme-val="matcha-cream">
+              <div class="swatch-circles">
+                <span class="swatch-dot" style="background: #95D5B2;"></span>
+                <span class="swatch-dot" style="background: #52B788;"></span>
+                <span class="swatch-dot" style="background: #FFF3B0;"></span>
+              </div>
+              <div class="theme-swatch-title">มัทฉะลาเต้</div>
+              <span style="font-size: 0.72rem; color: #8D5B4C;">(เขียวพาสเทลสดชื่น)</span>
+            </div>
+
+            <!-- Swatch 5: Lavender Dream -->
+            <div class="theme-swatch-item" data-theme-val="lavender-dream">
+              <div class="swatch-circles">
+                <span class="swatch-dot" style="background: #D2B7E5;"></span>
+                <span class="swatch-dot" style="background: #B388EB;"></span>
+                <span class="swatch-dot" style="background: #FFEAA7;"></span>
+              </div>
+              <div class="theme-swatch-title">ลาเวนเดอร์ดรีม</div>
+              <span style="font-size: 0.72rem; color: #8D5B4C;">(ม่วงพาสเทลชวนฝัน)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Atmosphere & Glow Controls -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-sparkles" style="color: var(--adm-pink-accent);"></i> 2. ระดับความฟุ้งละมุน & บรรยากาศ (Dreamy Glow)
+            </h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">ระดับแสงออร่าฟุ้งๆ (Glow Orbs):</label>
+              <div class="glow-options-row">
+                <button type="button" class="glow-btn-chip" data-glow-val="none">
+                  <i class="fa-solid fa-eye-slash"></i> ปิดแสงฟุ้ง (Clean)
+                </button>
+                <button type="button" class="glow-btn-chip" data-glow-val="medium">
+                  <i class="fa-solid fa-sun"></i> ฟุ้งนวลตา (Medium)
+                </button>
+                <button type="button" class="glow-btn-chip active" data-glow-val="high">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> ฟุ้งหวานจัดเต็ม (High)
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ประกายวิบวับลอยในอากาศ (Floating Sparkles):</label>
+              <div style="display: flex; align-items: center; gap: 14px; margin-top: 8px;">
+                <label style="font-size: 0.95rem; font-weight: 600; cursor: pointer;">
+                  <input type="checkbox" id="toggleSparkles" checked style="width: 18px; height: 18px; vertical-align: middle; accent-color: var(--adm-pink-accent);"> 
+                  เปิดแสดงประกายวิบวับ ✨
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glassmorphism Sliders -->
+          <div class="form-grid" style="margin-top: 20px; padding-top: 20px; border-top: 1.5px dashed #FFE4E9;">
+            <div class="form-group">
+              <label class="form-label">ความโปร่งแสงของการ์ดกระจกฝ้า (Glass Opacity):</label>
+              <div class="slider-control-group">
+                <input type="range" min="50" max="98" value="84" class="adm-range-slider" id="sliderGlassOpacity">
+                <span class="slider-val-badge" id="valGlassOpacity">84%</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ระดับความเบลอของกระจก (Frosted Blur):</label>
+              <div class="slider-control-group">
+                <input type="range" min="4" max="30" value="20" class="adm-range-slider" id="sliderGlassBlur">
+                <span class="slider-val-badge" id="valGlassBlur">20px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Admin Profile & Badges -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-crown" style="color: var(--adm-pink-accent);"></i> 3. โปรไฟล์แอดมินในหลังบ้าน (Admin Profile)
+            </h3>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">ชื่อแอดมินในแถบข้าง:</label>
+              <input type="text" class="form-input" id="customAdminName" placeholder="เช่น Allen หรือ แบมแบม">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ป้ายฉายา/ตำแหน่งแอดมิน:</label>
+              <input type="text" class="form-input" id="customAdminRole" placeholder="เช่น อัลเลนซัง (Admin) หรือ Chief Barista ☕">
+            </div>
+
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label class="form-label">ข้อความทักทายบนหัวหน้าแดชบอร์ด:</label>
+              <input type="text" class="form-input" id="customDashboardGreeting" placeholder="เช่น ยินดีต้อนรับกลับนะคะอัลเลนซัง! ☕✨">
+            </div>
+          </div>
+
+          <!-- Live Preview Box -->
+          <div class="profile-preview-box">
+            <div class="admin-brand-icon" style="width: 44px; height: 44px;">
+              <img src="assets/images/decor/decor-chef-cherry.png" alt="Cat">
+            </div>
+            <div>
+              <div style="font-weight: 700; color: var(--adm-coffee-dark); font-size: 1.1rem;" id="previewBrandName">Allensama</div>
+              <span class="admin-badge-role" id="previewBrandRole"><i class="fa-solid fa-crown"></i> อัลเลนซัง (Admin)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Secure Change PIN -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fa-solid fa-key" style="color: var(--adm-pink-accent);"></i> 4. เปลี่ยนรหัส PIN หลังบ้าน (Secure PIN Update)
+            </h3>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--adm-coffee-soft); margin-bottom: 14px;">
+            เพื่อความปลอดภัยสูงสุด กรุณากรอกรหัส PIN ปัจจุบันและตั้งรหัส PIN ใหม่ (ตัวเลข 4–8 หลัก):
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; max-width: 440px;">
+            <div>
+              <label class="form-label" style="font-size: 0.85rem;">รหัส PIN ปัจจุบัน:</label>
+              <input type="password" inputmode="numeric" maxlength="8" class="form-input" id="inputOldPin" placeholder="กรอกรหัส PIN เดิม">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.85rem;">รหัส PIN ใหม่ (4–8 หลัก):</label>
+              <input type="password" inputmode="numeric" maxlength="8" class="form-input" id="inputNewPin" placeholder="กรอกรหัส PIN ใหม่">
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 0.85rem;">ยืนยันรหัส PIN ใหม่อีกครั้ง:</label>
+              <input type="password" inputmode="numeric" maxlength="8" class="form-input" id="inputConfirmPin" placeholder="กรอกรหัส PIN ใหม่อีกครั้ง">
+            </div>
+            <div style="margin-top: 6px;">
+              <button class="adm-btn adm-btn-yellow" id="btnSavePinSecure" style="padding: 10px 20px;">
+                <i class="fa-solid fa-check"></i> บันทึกการเปลี่ยนรหัส PIN
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Queue -->
+  <div class="admin-modal-overlay" id="queueModal">
+    <div class="admin-modal-box">
+      <h3 style="font-family: 'Itim'; font-size: 1.5rem; margin-bottom: 16px; color: #4A332D;" id="queueModalTitle">
+        เพิ่มคิวงานใหม่
+      </h3>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">หมายเลขคิว:</label>
+          <input type="text" class="form-input" id="qModalId" placeholder="เช่น Q07">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ชื่อลูกค้า:</label>
+          <input type="text" class="form-input" id="qModalClient" placeholder="เช่น คุณมินท์ (Facebook)">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ประเภทงาน:</label>
+          <input type="text" class="form-input" id="qModalType" placeholder="เช่น Chibi x 1 ตัว">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">สถานะ:</label>
+          <select class="form-select" id="qModalStatus">
+            <option value="waiting">🔵 รอคิว (Waiting)</option>
+            <option value="in-progress">🟡 กำลังดำเนินงาน (In Progress)</option>
+            <option value="completed">🟢 เสร็จสิ้น (Completed)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ความคืบหน้า (%):</label>
+          <input type="number" min="0" max="100" class="form-input" id="qModalProgress" value="10">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">วันที่จอง:</label>
+          <input type="text" class="form-input" id="qModalDate">
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label class="form-label">ขั้นตอนปัจจุบัน (แสดงบนบัตรคิว):</label>
+          <input type="text" class="form-input" id="qModalStep" placeholder="เช่น กำลังลงสี & แสงเงา">
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label class="form-label">กำหนดส่งโดยประมาณ:</label>
+          <input type="text" class="form-input" id="qModalEstDate" placeholder="เช่น 20 พ.ย. 2026">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="adm-btn adm-btn-outline" id="btnCloseQueueModal">ยกเลิก</button>
+        <button class="adm-btn adm-btn-primary" id="btnSaveQueueModal">บันทึกคิวงาน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Gallery -->
+  <div class="admin-modal-overlay" id="galleryModal">
+    <div class="admin-modal-box">
+      <input type="hidden" id="galEditIndex" value="-1">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed #FFE4E9; padding-bottom: 12px;">
+        <h3 style="font-family: 'Itim'; font-size: 1.5rem; color: #4A332D; margin: 0;" id="galModalTitle">
+          <i class="fa-solid fa-paintbrush" style="color: var(--adm-pink-accent);"></i> เพิ่มภาพผลงานใหม่
+        </h3>
+        <button type="button" class="adm-btn adm-btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" id="btnCloseGalModalX">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Live Image Preview & Upload for Gallery -->
+      <div class="adm-dropzone" id="galDropZone" title="คลิกเพื่อเลือกไฟล์ หรือลากรูปมาวางตรงนี้" style="text-align: center; margin-bottom: 18px; padding: 16px; background: #FAF7F2; border-radius: 18px; border: 2px dashed #FFD1DC;">
+        <div style="width: 160px; height: 160px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #FFF; border: 2px solid #FFD8E0; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(107, 68, 35, 0.08); pointer-events: none;">
+          <img id="galImgPreview" src="assets/images/sample-chibi.svg" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+          <label class="adm-btn adm-btn-yellow" style="padding: 7px 16px; font-size: 0.84rem; cursor: pointer; margin: 0;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> เลือกไฟล์รูปจากเครื่อง
+            <input type="file" id="galFileInput" accept="image/*" style="display: none;">
+          </label>
+          <button type="button" class="adm-btn adm-btn-outline" style="padding: 7px 14px; font-size: 0.84rem;" id="btnResetGalImg">
+            <i class="fa-solid fa-rotate-left"></i> รูปตัวอย่าง
+          </button>
+        </div>
+        <div class="adm-dropzone-hint">
+          <i class="fa-solid fa-arrow-pointer"></i> ลากรูปมาวางตรงนี้ หรือกดเลือกไฟล์ (รองรับ Ctrl+V วางรูปได้ทันที)
+        </div>
+        <div id="galCompressStatus" class="adm-compress-badge" style="display: none;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">หรือระบุ Path รูปภาพ / URL:</label>
+        <input type="text" class="form-input" id="galUrl" placeholder="assets/images/sample-chibi.svg หรือ URL...">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">ชื่อภาพผลงาน:</label>
+          <input type="text" class="form-input" id="galTitle" placeholder="เช่น Strawberry Café Chibi">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">หมวดหมู่ผลงาน:</label>
+          <select class="form-select" id="galCategory">
+            <option value="chibi">Chibi / SD</option>
+            <option value="bustup">Bust-Up</option>
+            <option value="halfbody">Half Body</option>
+            <option value="fullbody">Full Body</option>
+            <option value="custom">Character Design</option>
+            <option value="mascot">Mascot & Character</option>
+            <option value="other">อื่น ๆ (Other)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">คำอธิบายภาพ:</label>
+        <input type="text" class="form-input" id="galDesc" placeholder="คำอธิบายสไตล์งาน โทนสี หรือรายละเอียดงาน">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">แท็ก (คั่นด้วยเครื่องหมายจุลภาค ,):</label>
+        <input type="text" class="form-input" id="galTags" placeholder="Chibi, Cute, Pastel, Cafe">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1.5px dashed #FFE4E9;">
+        <button class="adm-btn adm-btn-outline" id="btnCloseGalModal">ยกเลิก</button>
+        <button class="adm-btn adm-btn-primary" id="btnSaveGalModal">
+          <i class="fa-solid fa-floppy-disk"></i> บันทึกผลงาน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Commission Menu -->
+  <div class="admin-modal-overlay" id="menuModal">
+    <div class="admin-modal-box">
+      <input type="hidden" id="menuEditIndex" value="-1">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed #FFE4E9; padding-bottom: 12px;">
+        <h3 style="font-family: 'Itim'; font-size: 1.5rem; color: #4A332D; margin: 0;" id="menuModalTitle">
+          <i class="fa-solid fa-mug-hot" style="color: var(--adm-pink-accent);"></i> เพิ่มเมนูคอมมิชชั่นใหม่
+        </h3>
+        <button type="button" class="adm-btn adm-btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" id="btnCloseMenuModalX">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Live Image Preview & Upload for Menu -->
+      <div class="adm-dropzone" id="menuDropZone" title="คลิกเพื่อเลือกไฟล์ หรือลากรูปมาวางตรงนี้" style="text-align: center; margin-bottom: 18px; padding: 16px; background: #FAF7F2; border-radius: 18px; border: 2px dashed #FFD1DC;">
+        <div style="width: 140px; height: 140px; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #FFF; border: 2px solid #FFD8E0; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(107, 68, 35, 0.08); pointer-events: none;">
+          <img id="menuImgPreview" src="assets/images/sample-chibi.svg" alt="Menu Preview" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+          <label class="adm-btn adm-btn-yellow" style="padding: 7px 16px; font-size: 0.84rem; cursor: pointer; margin: 0;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> เลือกรูปภาพเมนูจากเครื่อง
+            <input type="file" id="menuFileInput" accept="image/*" style="display: none;">
+          </label>
+          <button type="button" class="adm-btn adm-btn-outline" style="padding: 7px 14px; font-size: 0.84rem;" id="btnResetMenuImg">
+            <i class="fa-solid fa-rotate-left"></i> รูปตัวอย่าง
+          </button>
+        </div>
+        <div class="adm-dropzone-hint">
+          <i class="fa-solid fa-arrow-pointer"></i> ลากรูปมาวางตรงนี้ หรือกดเลือกไฟล์ (รองรับ Ctrl+V วางรูปได้ทันที)
+        </div>
+        <div id="menuCompressStatus" class="adm-compress-badge" style="display: none;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">หรือระบุ Path รูปภาพ / URL:</label>
+        <input type="text" class="form-input" id="menuModalImgUrl" placeholder="assets/images/sample-chibi.svg หรือ URL...">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">ชื่อเมนูคอมมิชชั่น:</label>
+          <input type="text" class="form-input" id="menuModalTitleInput" placeholder="เช่น Chibi / SD หรือ Emote / Sticker">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ประเภท/หมวดหมู่:</label>
+          <input type="text" class="form-input" id="menuModalCategory" placeholder="เช่น Chibi, Bust-up, Custom...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ป้ายกำกับ (Badge):</label>
+          <input type="text" class="form-input" id="menuModalBadge" placeholder="เช่น แนะนำ, ยอดฮิต, Limited, หรือ ใหม่">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ระยะเวลาทำงาน:</label>
+          <input type="text" class="form-input" id="menuModalDays" placeholder="เช่น 3 - 5 วัน หรือ 7 - 14 วัน">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ราคาที่แสดง (Price):</label>
+          <input type="text" class="form-input" id="menuModalPrice" placeholder="เช่น ฿ 350.- หรือ ฿ 500 - 800.-">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">หมายเหตุราคา (Price Note):</label>
+          <input type="text" class="form-input" id="menuModalPriceNote" placeholder="เช่น (การใช้งานส่วนบุคคล) หรือ (เชิงพาณิชย์ x2)">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">คำอธิบายสั้น (Subtitle):</label>
+        <input type="text" class="form-input" id="menuModalSubtitle" placeholder="เช่น ลายเส้นน่ารักสไตล์จิบิ ย่อส่วนปุ๊กปิ๊ก">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">รายการสิ่งที่ได้รับ (Features - บรรทัดละ 1 ข้อ):</label>
+        <textarea class="form-input" id="menuModalFeatures" rows="4" placeholder="ความละเอียด 300 DPI (PNG พื้นหลังใส)&#10;ขนาดประมาณ 2000 x 2000 px&#10;แก้งานร่างได้ 2 ครั้ง&#10;ไฟล์พร้อมใช้งานสำหรับทำโปรไฟล์ / สติกเกอร์"></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1.5px dashed #FFE4E9;">
+        <button class="adm-btn adm-btn-outline" id="btnCloseMenuModal">ยกเลิก</button>
+        <button class="adm-btn adm-btn-primary" id="btnSaveMenuModal">
+          <i class="fa-solid fa-floppy-disk"></i> บันทึกเมนูคอมมิชชั่น
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Loyalty Card -->
+  <div class="admin-modal-overlay" id="loyaltyModal">
+    <div class="admin-modal-box">
+      <input type="hidden" id="loyaltyEditIndex" value="-1">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed #FFE4E9; padding-bottom: 12px;">
+        <h3 style="font-family: 'Itim'; font-size: 1.5rem; color: #4A332D; margin: 0;" id="loyaltyModalTitle">
+          <i class="fa-solid fa-stamp" style="color: var(--adm-pink-accent);"></i> ออกบัตรสะสมแสตมป์ใหม่
+        </h3>
+        <button type="button" class="adm-btn adm-btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" id="btnCloseLoyaltyModalX">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">ชื่อลูกค้า / ชื่อที่ใช้จอง:</label>
+          <input type="text" class="form-input" id="loyaltyCustomerName" placeholder="เช่น คุณมิ้นท์ หรือ K. Bam">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ช่องทางติดต่อลูกค้า:</label>
+          <input type="text" class="form-input" id="loyaltyContact" placeholder="เช่น Facebook: Mint Kanokwan หรือ IG: @mint">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">จำนวนแสตมป์ปัจจุบัน (0 - 10 ดวง):</label>
+          <input type="number" min="0" max="10" class="form-input" id="loyaltyStampsCount" value="1">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">สถานะการรับของขวัญฟรี:</label>
+          <select class="form-select" id="loyaltyRewardClaimed">
+            <option value="false">⚪ ยังไม่ได้รับของขวัญ</option>
+            <option value="true">🎁 รับของขวัญฟรี (Mini Chibi) แล้ว</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 12px;">
+        <label class="form-label">บันทึกเพิ่มเติม (Note):</label>
+        <input type="text" class="form-input" id="loyaltyNote" placeholder="เช่น ลูกค้าสั่งงาน Chibi 1 ตัว หรือลูกค้าประจำ">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 14px; border-top: 1.5px dashed #FFE4E9;">
+        <button class="adm-btn adm-btn-outline" id="btnCloseLoyaltyModal">ยกเลิก</button>
+        <button class="adm-btn adm-btn-primary" id="btnSaveLoyaltyModal">
+          <i class="fa-solid fa-floppy-disk"></i> บันทึกบัตรสะสม
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=2.5.3"></script>
+  <script src="js/admin.js?v=2.5.3"></script>
+</body>
+</html>

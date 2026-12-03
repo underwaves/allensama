@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgHalf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F4F8"/>
+      <stop offset="50%" stop-color="#D8F3DC"/>
+      <stop offset="100%" stop-color="#B7E4C7"/>
+    </linearGradient>
+    <pattern id="halfPolka" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="3" fill="#74C69D" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" rx="36" fill="url(#bgHalf)"/>
+  <rect width="600" height="600" rx="36" fill="url(#halfPolka)"/>
+
+  <!-- Oval Window -->
+  <ellipse cx="300" cy="270" rx="180" ry="210" fill="#FFFFFF" opacity="0.95" stroke="#95D5B2" stroke-width="5"/>
+
+  <!-- Half Body Character Art -->
+  <g transform="translate(190, 80)">
+    <!-- Back Hair Twin Tails -->
+    <path d="M50 140 C10 180 10 280 40 340 C60 280 65 200 65 160 Z" fill="#9D8189" stroke="#5A3E2B" stroke-width="4"/>
+    <path d="M170 140 C210 180 210 280 180 340 C160 280 155 200 155 160 Z" fill="#9D8189" stroke="#5A3E2B" stroke-width="4"/>
+    <circle cx="55" cy="145" r="9" fill="#FF8DA1"/>
+    <circle cx="165" cy="145" r="9" fill="#FF8DA1"/>
+
+    <!-- Dress & Waist (Maid / Pastel Barista Style) -->
+    <!-- Skirt upper part -->
+    <path d="M60 320 L160 320 L185 430 L35 430 Z" fill="#40916C" stroke="#5A3E2B" stroke-width="4"/>
+    <!-- Apron Frill -->
+    <path d="M75 320 L145 320 L160 410 L60 410 Z" fill="#FFF" stroke="#5A3E2B" stroke-width="3"/>
+    <path d="M60 410 Q110 425 160 410" fill="none" stroke="#FFCCD5" stroke-width="4"/>
+
+    <!-- Bodice & Blouse -->
+    <path d="M70 250 L150 250 L160 320 L60 320 Z" fill="#FFF" stroke="#5A3E2B" stroke-width="4"/>
+    <!-- Vest/Corset laces -->
+    <path d="M85 260 L135 260 M88 280 L132 280 M92 300 L128 300" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Cute Hands holding artist palette / coffee tray -->
+    <g transform="translate(45, 290)">
+      <ellipse cx="65" cy="20" rx="40" ry="15" fill="#FFE8D6" stroke="#5A3E2B" stroke-width="3.5"/>
+      <circle cx="45" cy="18" r="4.5" fill="#FF5376"/>
+      <circle cx="60" cy="16" r="4.5" fill="#FFD166"/>
+      <circle cx="75" cy="17" r="4.5" fill="#06D6A0"/>
+      <circle cx="88" cy="22" r="4.5" fill="#118AB2"/>
+      <!-- Small hands -->
+      <circle cx="28" cy="18" r="9" fill="#FFF8F0" stroke="#5A3E2B" stroke-width="3"/>
+      <circle cx="102" cy="18" r="9" fill="#FFF8F0" stroke="#5A3E2B" stroke-width="3"/>
+    </g>
+
+    <!-- Head & Neck -->
+    <rect x="98" y="210" width="24" height="45" rx="8" fill="#FFF8F0" stroke="#5A3E2B" stroke-width="3"/>
+    <ellipse cx="110" cy="150" rx="55" ry="65" fill="#FFF8F0" stroke="#5A3E2B" stroke-width="4"/>
+
+    <!-- Front Bangs -->
+    <path d="M55 150 C50 90 75 60 110 60 C145 60 170 90 165 150 C155 125 140 130 130 115 C122 135 112 130 108 110 C98 135 88 130 80 115 C72 135 60 130 55 150 Z" fill="#9D8189" stroke="#5A3E2B" stroke-width="4"/>
+
+    <!-- Eyes (Teal/Emerald) -->
+    <ellipse cx="88" cy="155" rx="12" ry="16" fill="#1B4332"/>
+    <circle cx="85" cy="150" r="5" fill="#FFF"/>
+    <circle cx="92" cy="162" r="2.5" fill="#FFF"/>
+
+    <ellipse cx="132" cy="155" rx="12" ry="16" fill="#1B4332"/>
+    <circle cx="129" cy="150" r="5" fill="#FFF"/>
+    <circle cx="136" cy="162" r="2.5" fill="#FFF"/>
+
+    <!-- Blush & Wink Smile -->
+    <ellipse cx="72" cy="168" rx="12" ry="6" fill="#FF8DA1" opacity="0.6"/>
+    <ellipse cx="148" cy="168" rx="12" ry="6" fill="#FF8DA1" opacity="0.6"/>
+    <path d="M104 172 Q110 180 116 172" fill="none" stroke="#5A3E2B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cafe ribbon badge -->
+  <g transform="translate(150, 490)">
+    <rect width="300" height="65" rx="32" fill="#FFFFFF" stroke="#74C69D" stroke-width="3" filter="drop-shadow(0px 4px 10px rgba(141,91,76,0.15))"/>
+    <text x="150" y="30" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="19" font-weight="700" fill="#6B4423">HALF BODY</text>
+    <text x="150" y="50" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="13" font-weight="500" fill="#8D5B4C">ตัวอย่างงานวาดภาพครึ่งตัว</text>
+  </g>
+
+  <!-- Cafe Floating Leaves & Flowers -->
+  <circle cx="110" cy="120" r="14" fill="#FFEAA7"/>
+  <circle cx="490" cy="220" r="16" fill="#FFCCD5"/>
+  <polygon points="460,400 464,410 475,413 464,417 460,427 456,417 445,413 456,410" fill="#FFD166"/>
+</svg>

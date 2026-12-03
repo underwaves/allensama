@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgCust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE5D9"/>
+      <stop offset="50%" stop-color="#FFCAD4"/>
+      <stop offset="100%" stop-color="#F4ACB7"/>
+    </linearGradient>
+    <pattern id="custCheck" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#FFF" opacity="0.3"/>
+      <rect x="20" y="20" width="20" height="20" fill="#FFF" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" rx="36" fill="url(#bgCust)"/>
+  <rect width="600" height="600" rx="36" fill="url(#custCheck)"/>
+
+  <!-- Paper Sheet Board (Design Sheet style) -->
+  <rect x="90" y="70" width="420" height="390" rx="20" fill="#FFFFFF" stroke="#D8B4E2" stroke-width="4" filter="drop-shadow(0 8px 16px rgba(0,0,0,0.06))"/>
+  
+  <!-- Tape at top corners -->
+  <rect x="130" y="55" width="60" height="24" rx="4" fill="#FFEAA7" opacity="0.85" transform="rotate(-8 130 55)"/>
+  <rect x="410" y="55" width="60" height="24" rx="4" fill="#FFCCD5" opacity="0.85" transform="rotate(6 410 55)"/>
+
+  <!-- Character Reference Sheet Layout -->
+  <!-- Left: Main Mascot Creature / Cat Fairy -->
+  <g transform="translate(130, 110)">
+    <!-- Wings -->
+    <ellipse cx="60" cy="120" rx="40" ry="22" fill="#E8F4F8" stroke="#5A3E2B" stroke-width="3" transform="rotate(-20 60 120)"/>
+    <ellipse cx="140" cy="120" rx="40" ry="22" fill="#E8F4F8" stroke="#5A3E2B" stroke-width="3" transform="rotate(20 140 120)"/>
+
+    <!-- Head & Body Fluffy creature -->
+    <ellipse cx="100" cy="130" rx="55" ry="50" fill="#FFF3CD" stroke="#5A3E2B" stroke-width="3.5"/>
+    <!-- Cat Ears with bows -->
+    <polygon points="65,95 80,60 95,95" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="3"/>
+    <polygon points="105,95 120,60 135,95" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="3"/>
+    <circle cx="80" cy="65" r="4" fill="#FF85A1"/>
+    <circle cx="120" cy="65" r="4" fill="#FF85A1"/>
+
+    <!-- Face -->
+    <ellipse cx="80" cy="130" rx="8" ry="11" fill="#4A332D"/>
+    <circle cx="78" cy="126" r="3" fill="#FFF"/>
+    <ellipse cx="120" cy="130" rx="8" ry="11" fill="#4A332D"/>
+    <circle cx="118" cy="126" r="3" fill="#FFF"/>
+    <ellipse cx="68" cy="140" rx="10" ry="5" fill="#FF8E9E" opacity="0.6"/>
+    <ellipse cx="132" cy="140" rx="10" ry="5" fill="#FF8E9E" opacity="0.6"/>
+    <path d="M96 138 Q100 144 104 138" fill="none" stroke="#5A3E2B" stroke-width="2.5"/>
+
+    <!-- Cute Bell Ribbon Collar -->
+    <rect x="75" y="165" width="50" height="12" rx="6" fill="#FF5376" stroke="#5A3E2B" stroke-width="2.5"/>
+    <circle cx="100" cy="182" r="8" fill="#FFD166" stroke="#5A3E2B" stroke-width="2.5"/>
+
+    <!-- Fluffy Body -->
+    <ellipse cx="100" cy="210" rx="42" ry="40" fill="#FFF3CD" stroke="#5A3E2B" stroke-width="3.5"/>
+    <circle cx="85" cy="245" r="9" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="2.5"/>
+    <circle cx="115" cy="245" r="9" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right: Color Palette Swatches & Expressions -->
+  <g transform="translate(340, 110)">
+    <text x="0" y="25" font-family="'Prompt', sans-serif" font-size="14" font-weight="700" fill="#6B4423">COLOR PALETTE</text>
+    <circle cx="15" cy="50" r="14" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="2"/>
+    <circle cx="50" cy="50" r="14" fill="#FF85A1" stroke="#5A3E2B" stroke-width="2"/>
+    <circle cx="85" cy="50" r="14" fill="#48CAE4" stroke="#5A3E2B" stroke-width="2"/>
+    <circle cx="120" cy="50" r="14" fill="#4A332D" stroke="#5A3E2B" stroke-width="2"/>
+
+    <text x="0" y="105" font-family="'Prompt', sans-serif" font-size="14" font-weight="700" fill="#6B4423">EXPRESSIONS</text>
+    <!-- Expression 1: Happy -->
+    <rect x="0" y="120" width="60" height="60" rx="12" fill="#FFF9E6" stroke="#E9C46A" stroke-width="2"/>
+    <path d="M18 145 Q26 135 34 145 M38 145 Q46 135 54 145" fill="none" stroke="#5A3E2B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 160 Q36 168 42 160" fill="#FF85A1" stroke="#5A3E2B" stroke-width="2"/>
+
+    <!-- Expression 2: Shocked/Surprised -->
+    <rect x="75" y="120" width="60" height="60" rx="12" fill="#FFF9E6" stroke="#E9C46A" stroke-width="2"/>
+    <circle cx="95" cy="145" r="5" fill="#4A332D"/>
+    <circle cx="115" cy="145" r="5" fill="#4A332D"/>
+    <ellipse cx="105" cy="162" rx="5" ry="8" fill="#FF85A1" stroke="#5A3E2B" stroke-width="2"/>
+
+    <!-- Note sticker -->
+    <rect x="0" y="200" width="135" height="45" rx="8" fill="#D8F3DC" stroke="#74C69D" stroke-width="1.5"/>
+    <text x="12" y="222" font-family="'Prompt', sans-serif" font-size="11" font-weight="600" fill="#2D6A4F">Front + Back View</text>
+    <text x="12" y="236" font-family="'Prompt', sans-serif" font-size="10" fill="#40916C">Turnaround Design</text>
+  </g>
+
+  <!-- Cafe ribbon badge -->
+  <g transform="translate(150, 490)">
+    <rect width="300" height="65" rx="32" fill="#FFFFFF" stroke="#FF85A1" stroke-width="3" filter="drop-shadow(0px 4px 10px rgba(141,91,76,0.15))"/>
+    <text x="150" y="30" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="19" font-weight="700" fill="#6B4423">CHARACTER DESIGN</text>
+    <text x="150" y="50" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="13" font-weight="500" fill="#8D5B4C">ออกแบบตัวละคร / มาสคอต</text>
+  </g>
+</svg>

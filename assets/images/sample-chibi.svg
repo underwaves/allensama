@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgChibi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="50%" stop-color="#FFE4E9"/>
+      <stop offset="100%" stop-color="#FFD6DF"/>
+    </linearGradient>
+    <pattern id="chibiDots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="2.5" fill="#FFAAA6" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <!-- Background with cafe pattern -->
+  <rect width="600" height="600" rx="36" fill="url(#bgChibi)"/>
+  <rect width="600" height="600" rx="36" fill="url(#chibiDots)"/>
+
+  <!-- Decorative lace border circle -->
+  <circle cx="300" cy="270" r="190" fill="#FFFFFF" opacity="0.9" stroke="#FFCCD5" stroke-width="4" stroke-dasharray="8 6"/>
+
+  <!-- Chibi Character art -->
+  <g transform="translate(180, 110)">
+    <!-- Shadow -->
+    <ellipse cx="120" cy="330" rx="90" ry="18" fill="#F0C2C8" opacity="0.5"/>
+    
+    <!-- Hair back -->
+    <path d="M40 180 C20 120 40 40 120 40 C200 40 220 120 200 180 C190 220 180 250 170 270 C160 210 160 180 150 170 C90 170 90 210 70 270 C60 250 50 220 40 180 Z" fill="#FFB7B2" stroke="#5A3E2B" stroke-width="4"/>
+    
+    <!-- Body / Dress Pastel Strawberry Cafe Outfit -->
+    <path d="M85 220 L155 220 L180 300 C150 315 90 315 60 300 Z" fill="#FFE5D9" stroke="#5A3E2B" stroke-width="4"/>
+    <!-- Apron -->
+    <path d="M95 230 L145 230 L160 295 C140 305 100 305 80 295 Z" fill="#FFF" stroke="#FF8DA1" stroke-width="3"/>
+    <!-- Cute Strawberry Icon on apron -->
+    <circle cx="120" cy="265" r="10" fill="#FF5376"/>
+    <!-- Legs -->
+    <rect x="98" y="295" width="16" height="30" rx="8" fill="#FFF" stroke="#5A3E2B" stroke-width="3"/>
+    <rect x="126" y="295" width="16" height="30" rx="8" fill="#FFF" stroke="#5A3E2B" stroke-width="3"/>
+    <!-- Shoes -->
+    <ellipse cx="106" cy="325" rx="12" ry="8" fill="#8D5B4C"/>
+    <ellipse cx="134" cy="325" rx="12" ry="8" fill="#8D5B4C"/>
+
+    <!-- Head / Face -->
+    <ellipse cx="120" cy="140" rx="68" ry="60" fill="#FFF8F0" stroke="#5A3E2B" stroke-width="4"/>
+
+    <!-- Front Bangs Hair -->
+    <path d="M54 130 C50 80 80 60 120 60 C160 60 190 80 186 130 C175 110 160 115 145 105 C135 125 125 120 120 100 C110 125 95 125 88 105 C75 115 65 110 54 130 Z" fill="#FFB7B2" stroke="#5A3E2B" stroke-width="4"/>
+
+    <!-- Cute Chibi Eyes Sparkle -->
+    <ellipse cx="95" cy="145" rx="13" ry="17" fill="#4A332D"/>
+    <circle cx="92" cy="139" r="6" fill="#FFF"/>
+    <circle cx="101" cy="152" r="3" fill="#FFF"/>
+    
+    <ellipse cx="145" cy="145" rx="13" ry="17" fill="#4A332D"/>
+    <circle cx="142" cy="139" r="6" fill="#FFF"/>
+    <circle cx="151" cy="152" r="3" fill="#FFF"/>
+
+    <!-- Blush -->
+    <ellipse cx="78" cy="158" rx="14" ry="7" fill="#FF8DA1" opacity="0.6"/>
+    <ellipse cx="162" cy="158" rx="14" ry="7" fill="#FF8DA1" opacity="0.6"/>
+
+    <!-- Happy mouth -->
+    <path d="M112 162 Q120 172 128 162" fill="#FF5376" stroke="#5A3E2B" stroke-width="3"/>
+
+    <!-- Bear/Cat Headband -->
+    <path d="M70 75 C60 45 90 40 100 65" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="4"/>
+    <path d="M140 65 C150 40 180 45 170 75" fill="#FFEAA7" stroke="#5A3E2B" stroke-width="4"/>
+    <circle cx="85" cy="60" r="5" fill="#FF8DA1"/>
+    <circle cx="155" cy="60" r="5" fill="#FF8DA1"/>
+
+    <!-- Holding a Cafe Drink -->
+    <g transform="translate(100, 215) scale(0.65)">
+      <path d="M15 20 L22 65 Q30 70 38 65 L45 20 Z" fill="#FFCCD5" stroke="#5A3E2B" stroke-width="4"/>
+      <ellipse cx="30" cy="20" rx="15" ry="5" fill="#FFF" stroke="#5A3E2B" stroke-width="4"/>
+      <line x1="30" y1="5" x2="33" y2="20" stroke="#FF5376" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Arms -->
+    <path d="M78 225 Q95 240 105 235" fill="none" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M162 225 Q145 240 135 235" fill="none" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cafe ribbon badge -->
+  <g transform="translate(150, 490)">
+    <rect width="300" height="65" rx="32" fill="#FFFFFF" stroke="#FF9EB5" stroke-width="3" filter="drop-shadow(0px 4px 10px rgba(141,91,76,0.15))"/>
+    <text x="150" y="30" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="19" font-weight="700" fill="#6B4423">CHIBI / SD STYLE</text>
+    <text x="150" y="50" text-anchor="middle" font-family="'Prompt', sans-serif" font-size="13" font-weight="500" fill="#8D5B4C">ตัวอย่างงานวาดสไตล์จิบิปุ๊กปิ๊ก</text>
+  </g>
+
+  <!-- Sparkles -->
+  <polygon points="120,120 125,135 140,140 125,145 120,160 115,145 100,140 115,135" fill="#FFD166"/>
+  <polygon points="480,180 484,192 496,196 484,200 480,212 476,200 464,196 476,192" fill="#FF8DA1"/>
+  <circle cx="460" cy="130" r="8" fill="#FFEAA7"/>
+  <circle cx="140" cy="420" r="7" fill="#FFCCD5"/>
+</svg>

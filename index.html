@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Allensama - ร้านรับวาดภาพคอมมิชชั่น โดย อัลเลนซัง | Cute Pastel Café</title>
+  
+  <!-- Meta & SEO -->
+  <meta name="description" content="Allensama ร้านรับวาดภาพคอมมิชชั่นน่ารัก ๆ ธีม Cute Pastel Café โดย อัลเลนซัง (แบมแบม) เช็กราคา แกลเลอรีผลงาน และสถานะคิวงานได้ที่นี่ค่ะ ♡">
+  <meta name="keywords" content="Allensama, อัลเลนซัง, คอมมิชชั่น, รับวาดรูป, วาดรูปการ์ตูน, Chibi, Chibi Art, Cute Pastel Cafe, Commission">
+  <meta name="author" content="อัลเลนซัง (Allensama)">
+
+  <!-- Open Graph / Social Sharing (Facebook, LINE, Discord) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://allensama.wo-nad.workers.dev/">
+  <meta property="og:title" content="Allensama - ร้านรับวาดภาพคอมมิชชั่น โดย อัลเลนซัง | Cute Pastel Café">
+  <meta property="og:description" content="ร้านรับวาดภาพคอมมิชชั่นน่ารัก ๆ ธีม Cute Pastel Café โดย อัลเลนซัง (แบมแบม) เช็กราคา แกลเลอรีผลงาน และสถานะคิวงานได้ที่นี่ค่ะ ♡">
+  <meta property="og:image" content="https://allensama.wo-nad.workers.dev/assets/images/decor/decor-chef-cherry.png">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Allensama - ร้านรับวาดภาพคอมมิชชั่น โดย อัลเลนซัง">
+  <meta name="twitter:description" content="ร้านรับวาดภาพคอมมิชชั่นน่ารัก ๆ ธีม Cute Pastel Café เช็กราคาและคิวงานได้ที่นี่ค่ะ ♡">
+  <meta name="twitter:image" content="https://allensama.wo-nad.workers.dev/assets/images/decor/decor-chef-cherry.png">
+
+  <!-- Preconnect & Fonts for Maximum Loading Speed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="css/style.css?v=2.5.3">
+  <link rel="stylesheet" href="css/animations.css?v=2.5.0">
+  <link rel="stylesheet" href="css/responsive.css?v=2.5.0">
+</head>
+<body>
+
+  <!-- Floating Background Decorative Layer -->
+  <div class="floating-decor-layer" id="floatingDecorLayer"></div>
+
+  <!-- Preloader Screen -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-mascot-box">
+      <img src="assets/images/decor/decor-chef-cherry.png" alt="Allensama Mascot" style="width: 100%; height: 100%;">
+    </div>
+    <div class="preloader-text">
+      <span>กำลังชงชาพาสเทล...</span> ☕✨
+    </div>
+  </div>
+
+  <!-- Site Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand-link" title="Allensama Home">
+        <div class="brand-mascot-icon">
+          <img src="assets/images/decor/decor-chef-cherry.png" alt="Allensama Cat Mascot" id="navBrandMascotImg">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Allen<span>sama</span></span>
+          <span class="brand-sub">โดย อัลเลนซัง ♡</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house-chimney"></i> หน้าแรก</a></li>
+        <li><a href="#menu" class="nav-link"><i class="fa-solid fa-mug-hot"></i> ราคา Commission</a></li>
+        <li><a href="#gallery" class="nav-link"><i class="fa-solid fa-images"></i> แกลเลอรีผลงาน</a></li>
+        <li><a href="#queue" class="nav-link"><i class="fa-solid fa-clipboard-list"></i> สถานะคิว</a></li>
+        <li><a href="#contact" class="nav-link"><i class="fa-solid fa-comment-dots"></i> สอบถามงาน</a></li>
+        <li class="mobile-nav-admin-item"><a href="admin.html" class="nav-link" style="color: var(--c-pink-accent); font-weight: 600;"><i class="fa-solid fa-gear"></i> หลังบ้านแอดมิน</a></li>
+      </ul>
+
+      <!-- Action Buttons & Badges -->
+      <div class="nav-actions">
+        <!-- Status Badge -->
+        <div class="status-badge-nav">
+          <span class="status-dot-pulse"></span>
+          <span>เปิดรับคอมมิชชั่นตามปกติ</span>
+        </div>
+
+        <!-- Sound Effect Toggle -->
+        <button class="btn-sound-toggle" id="soundToggleBtn" title="เปิด/ปิดเสียงเอฟเฟกต์">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <!-- Café BGM Toggle -->
+        <button class="btn-sound-toggle" id="bgmNavToggleBtn" title="เล่น/พักเพลงคาเฟ่ (BGM)">
+          <i class="fa-solid fa-music"></i>
+        </button>
+
+        <!-- Admin Backoffice Link -->
+        <a href="admin.html" class="btn-sound-toggle" title="ระบบหลังบ้านสำหรับอัลเลนซัง (Admin)">
+          <i class="fa-solid fa-gear"></i>
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="nav-toggle-btn" id="navToggleBtn" aria-label="เปิดเมนูนำทาง">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrap -->
+  <main>
+    <!-- Café Specials Marquee Bar (แถบข่าวสาร & เมนูพิเศษประจำวัน ชมพู-เหลือง) -->
+    <div style="padding-top: 86px; padding-bottom: 0;">
+      <div class="container">
+        <div class="cafe-marquee-wrap">
+          <div class="cafe-marquee-badge" id="cafeBellBadge" style="cursor: pointer;" title="คลิกเพื่อสั่นกระดิ่งเรียกบาริสต้า!">
+            <i class="fa-solid fa-bell"></i> <span>กดสั่นกระดิ่งคาเฟ่ 🛎️</span>
+          </div>
+          <div class="cafe-marquee-content">
+            <div class="cafe-marquee-track">
+              <span>🍰 เมนูแนะนำวันนี้: Chibi Café สไตล์พาสเทลชมพู-เหลืองครีม ละมุนตา ♡</span>
+              <span>☕ Allensama Studio ยินดีต้อนรับทุกท่านสู่สตูดิโอรับวาดภาพของอัลเลนซังค่ะ ✨</span>
+              <span>🐾 เช็กสถานะคิวงานแบบ Real-time ได้ที่บอร์ดคิวงานด้านล่างได้เลยนะคะ</span>
+              <span>💌 ปรึกษาบรีฟหรือสอบถามคิวงานได้ทาง Facebook, Instagram และ X (Twitter)</span>
+              <!-- duplicate for seamless infinite loop -->
+              <span>🍰 เมนูแนะนำวันนี้: Chibi Café สไตล์พาสเทลชมพู-เหลืองครีม ละมุนตา ♡</span>
+              <span>☕ Allensama Studio ยินดีต้อนรับทุกท่านสู่สตูดิโอรับวาดภาพของอัลเลนซังค่ะ ✨</span>
+              <span>🐾 เช็กสถานะคิวงานแบบ Real-time ได้ที่บอร์ดคิวงานด้านล่างได้เลยนะคะ</span>
+              <span>💌 ปรึกษาบรีฟหรือสอบถามคิวงานได้ทาง Facebook, Instagram และ X (Twitter)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section" id="home">
+      <!-- Hand-Drawn Sprinkles Ambient Texture -->
+      <div class="hero-sprinkles-bg" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Text & Welcome Column -->
+          <div class="hero-content reveal-on-scroll">
+            <div class="hero-welcome-badge">
+              <i class="fa-solid fa-store" style="color: var(--c-pink-deep);"></i>
+              <span>Cute Pastel Café Art Commission</span>
+            </div>
+
+            <h1 class="hero-title">
+              ยินดีต้อนรับสู่ <br>
+              <span class="brand-gradient">Allensama</span> Café
+            </h1>
+
+            <div class="hero-subtitle">
+              <span>ร้านรับวาดภาพคอมมิชชั่น</span>
+              <span class="owner-tag">โดย อัลเลนซัง (แบมแบม)</span>
+            </div>
+
+            <!-- Blackboard Welcome Note -->
+            <div class="cafe-board-card" style="position: relative;">
+              <img src="assets/images/decor/decor-rollcake-flowers.png" alt="Roll Cake Decor" class="section-decor-sticker sticker-hero-rollcake sticker-float-1" loading="lazy">
+              <p class="board-quote">
+                “ยินดีต้อนรับสู่ Allensama Studio รับวาดภาพคอมมิชชั่นสไตล์อบอุ่นละมุนตา โดย อัลเลนซัง (แบมแบม) ค่ะ แวะชมตัวอย่างผลงานและเลือกเมนูที่ถูกใจได้เลยนะคะ”
+              </p>
+              <p class="board-subtext">
+                เปิดรับงานวาดภาพสไตล์พาสเทลคาเฟ่ อบอุ่น เรียบหรู และใส่ใจทุกรายละเอียด แวะชมเมนูราคา แกลเลอรีผลงาน หรือตรวจสอบคิวด้านล่างได้เลยค่ะ ✨
+              </p>
+            </div>
+
+            <!-- 3 Main Action Buttons -->
+            <div class="hero-cta-group">
+              <a href="#gallery" class="btn btn-primary">
+                <i class="fa-solid fa-images"></i> ดูผลงาน
+              </a>
+              <a href="#menu" class="btn btn-secondary">
+                <i class="fa-solid fa-mug-hot"></i> ราคา Commission
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <i class="fa-solid fa-envelope-open-text"></i> สอบถามงาน
+              </a>
+            </div>
+          </div>
+
+          <!-- Mascot Column -->
+          <div class="hero-mascot-col reveal-on-scroll delay-2">
+            <div class="mascot-stage" style="position: relative;">
+              <!-- Decorative Circle Glow -->
+              <div class="mascot-backdrop-circle"></div>
+
+              <!-- Rising Coffee Steam Wisps -->
+              <div class="cafe-steam-particles">
+                <span class="steam-wisp w1"></span>
+                <span class="steam-wisp w2"></span>
+                <span class="steam-wisp w3"></span>
+              </div>
+
+              <!-- Interactive Mascot (Fluffy Cream Cat Chef Holding Cherry) -->
+              <img 
+                src="assets/images/decor/decor-chef-cherry.png" 
+                alt="Allensama Mascot Creamy Chef" 
+                class="mascot-illustration" 
+                id="heroMascotImg"
+                title="คลิกที่ตัวน้องเพื่อทักทายได้นะคะ ♡"
+              >
+              <img src="assets/images/decor/decor-cake-cloche.png" alt="Cake Cloche" class="section-decor-sticker sticker-hero-cloche sticker-float-2" loading="lazy">
+
+              <!-- Speech Bubble with dynamic quotes -->
+              <div class="mascot-bubble" id="mascotBubble">
+                <span id="mascotBubbleText">ยินดีต้อนรับสู่ Allensama Studio ค่ะ ☕</span>
+              </div>
+            </div>
+
+            <!-- Mascot Badge Tag -->
+            <div class="mascot-badge-tag">
+              <i class="fa-solid fa-cookie-bite" style="color: var(--c-pink-deep);"></i>
+              <span>มาสคอตประจำร้าน: เชฟครีมมี่ (Creamy Chef) 🐾</span>
+            </div>
+
+            <!-- Barista Status Tag -->
+            <div class="barista-status-chip">
+              <i class="fa-solid fa-mug-hot"></i>
+              <span>Barista & Artist: อัลเลนซัง (แบมแบม) พร้อมรับออเดอร์ค่ะ ♡</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         COMMISSION MENU SECTION (เมนูราคาเครื่องดื่ม & ขนมหวาน)
+         ==================================================================== -->
+    <section class="section" id="menu">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header reveal-on-scroll">
+          <img src="assets/images/decor/decor-chef-cookies.png" alt="Chef with fresh cookies" class="section-decor-sticker sticker-menu-chef sticker-float-1" loading="lazy">
+          <div class="section-pill">
+            <i class="fa-solid fa-mug-hot"></i> Aesthetic Café Beverage & Dessert Menu
+          </div>
+          <h2 class="section-title">
+            เมนูเครื่องดื่ม & ขนมหวาน <span class="highlight">Commission Menu</span>
+          </h2>
+          <p class="section-desc">
+            จับคู่สไตล์ภาพวาดกับเครื่องดื่มซิกเนเจอร์ประจำคาเฟ่ เลือกระดับความหวานและขนาดผลงานที่ต้องการได้เลยค่ะ
+          </p>
+        </div>
+
+        <!-- Dynamic Menu Cards Container -->
+        <div class="menu-cafe-container" id="commissionMenuContainer">
+          <div class="menu-card cafe-drink-card is-visible">
+            <div class="menu-stand-header">
+              <span class="stand-order-tag"><i class="fa-solid fa-mug-hot"></i> DRINK #01</span>
+              <span class="stand-pairing-title">Strawberry Milk Chibi Frappe</span>
+            </div>
+            <div class="menu-card-top">
+              <img src="assets/images/sample-chibi.svg" alt="Chibi / SD Style" class="menu-card-img" loading="lazy">
+              <span class="menu-card-badge">🍓 Signature Drink</span>
+              <span class="menu-category-tag">Chibi / SD</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3 class="menu-card-title">Chibi / SD Style</h3>
+                <div class="menu-price-box">
+                  <span class="menu-price">เริ่มต้น ฿ 350.-</span>
+                  <span class="menu-price-placeholder-note">(ใช้งานส่วนบุคคล)</span>
+                </div>
+              </div>
+              <p class="menu-card-subtitle">จิบิตัวเล็กปุ๊กปิ๊ก น่ารักสดใส สไตล์สตรอว์เบอร์รี่นมสด</p>
+              <ul class="menu-features-list">
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ความละเอียด 300 DPI คมชัด</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ไฟล์ที่ได้รับ: .PNG (พื้นหลังใส) และ .JPG โทนอุ่น</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>แถมฟรีของตกแต่งสไตล์คาเฟ่ 1-2 ชิ้น</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>แก้ไขภาพร่างได้ 2 ครั้งฟรี</span></li>
+              </ul>
+              <div class="menu-card-footer">
+                <div class="menu-turnaround">
+                  <i class="fa-solid fa-hourglass-start"></i> ปรุงเสิร์ฟใน: 3 - 5 วัน
+                </div>
+                <a href="#contact" class="btn-card-order" data-menu-title="Chibi / SD Style">
+                  <i class="fa-solid fa-mug-saucer"></i> สั่งเสิร์ฟเมนูนี้
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card cafe-drink-card is-visible">
+            <div class="menu-stand-header">
+              <span class="stand-order-tag"><i class="fa-solid fa-mug-hot"></i> DRINK #02</span>
+              <span class="stand-pairing-title">Caramel Macchiato Portrait</span>
+            </div>
+            <div class="menu-card-top">
+              <img src="assets/images/sample-bustup.svg" alt="Bust-up / Headshot" class="menu-card-img" loading="lazy">
+              <span class="menu-card-badge">☕ Barista's Pick</span>
+              <span class="menu-category-tag">Bust-Up</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3 class="menu-card-title">Bust-up / Headshot</h3>
+                <div class="menu-price-box">
+                  <span class="menu-price">เริ่มต้น ฿ 550.-</span>
+                  <span class="menu-price-placeholder-note">(ใช้งานส่วนบุคคล)</span>
+                </div>
+              </div>
+              <p class="menu-card-subtitle">ภาพครึ่งตัวบน โคลสอัพใบหน้าและดวงตาเป็นประกาย</p>
+              <ul class="menu-features-list">
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ภาพช่วงศีรษะถึงเนินอก/ไหล่ สัดส่วนสวยงาม</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ความละเอียดสูง 300 DPI ขนาด 2000x2000 px</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ไฟล์ที่ได้รับ: .PNG และ .JPG พื้นหลังคาเฟ่</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>แก้ไขภาพร่างได้ 2 ครั้ง / สีได้ 1 ครั้ง</span></li>
+              </ul>
+              <div class="menu-card-footer">
+                <div class="menu-turnaround">
+                  <i class="fa-solid fa-hourglass-start"></i> ปรุงเสิร์ฟใน: 4 - 7 วัน
+                </div>
+                <a href="#contact" class="btn-card-order" data-menu-title="Bust-up / Headshot">
+                  <i class="fa-solid fa-mug-saucer"></i> สั่งเสิร์ฟเมนูนี้
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card cafe-drink-card is-visible">
+            <div class="menu-stand-header">
+              <span class="stand-order-tag"><i class="fa-solid fa-mug-hot"></i> DRINK #03</span>
+              <span class="stand-pairing-title">Matcha Cream Latte</span>
+            </div>
+            <div class="menu-card-top">
+              <img src="assets/images/sample-halfbody.svg" alt="Half Body" class="menu-card-img" loading="lazy">
+              <span class="menu-card-badge">🍵 Matcha Specialty</span>
+              <span class="menu-category-tag">Half Body</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-title-row">
+                <h3 class="menu-card-title">Half Body</h3>
+                <div class="menu-price-box">
+                  <span class="menu-price">เริ่มต้น ฿ 850.-</span>
+                  <span class="menu-price-placeholder-note">(ใช้งานส่วนบุคคล)</span>
+                </div>
+              </div>
+              <p class="menu-card-subtitle">ภาพครึ่งตัว เน้นท่าทาง ชุด และไอเทมเครื่องดื่มคาเฟ่</p>
+              <ul class="menu-features-list">
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ภาพช่วงศีรษะถึงเอวหรือต้นขา ดีเทลชุดครบ</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ท่าทางตามบรีฟ พร้อมพร็อพ/แก้วกาแฟ</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>ความละเอียด 300 DPI คมชัด</span></li>
+                <li><i class="fa-solid fa-cookie-bite"></i> <span>แก้ไขภาพร่างได้ 3 ครั้ง / ปรับสีได้ 1 ครั้ง</span></li>
+              </ul>
+              <div class="menu-card-footer">
+                <div class="menu-turnaround">
+                  <i class="fa-solid fa-hourglass-start"></i> ปรุงเสิร์ฟใน: 5 - 10 วัน
+                </div>
+                <a href="#contact" class="btn-card-order" data-menu-title="Half Body">
+                  <i class="fa-solid fa-mug-saucer"></i> สั่งเสิร์ฟเมนูนี้
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workflow & Terms of Service -->
+        <div class="workflow-box reveal-on-scroll">
+          <div class="workflow-header" style="position: relative;">
+            <img src="assets/images/decor/decor-cake-cloche.png" alt="Sweet Cloche" class="section-decor-sticker sticker-workflow-cloche sticker-float-3" loading="lazy">
+            <div class="section-pill">
+              <i class="fa-solid fa-list-check"></i> ขั้นตอนการสั่งงาน
+            </div>
+            <h3>5 ขั้นตอนการสั่งเสิร์ฟผลงานกับอัลเลนซัง</h3>
+            <p style="color: var(--c-coffee-soft); font-size: 0.95rem; margin-top: 6px;">
+              ทำงานอย่างเป็นระบบ บรีฟง่าย และส่งมอบงานคุณภาพตรงเวลา
+            </p>
+          </div>
+
+          <!-- 5 Steps Grid -->
+          <div class="workflow-steps-grid" id="workflowStepsGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Terms & Notice -->
+          <div class="terms-card">
+            <div class="terms-title">
+              <i class="fa-solid fa-circle-info" style="color: var(--c-coffee-main);"></i>
+              <span>ข้อตกลงและเงื่อนไขการสั่งงาน (Terms of Service)</span>
+            </div>
+            <ul class="terms-list" id="termsList">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GALLERY SECTION (แกลเลอรีผลงาน)
+         ==================================================================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <img src="assets/images/decor/decor-rollcake-flowers.png" alt="Dessert Rollcake" class="section-decor-sticker sticker-gallery-rollcake sticker-float-2" loading="lazy">
+          <div class="section-pill">
+            <i class="fa-solid fa-palette"></i> Art Showcase
+          </div>
+          <h2 class="section-title">
+            แกลเลอรี <span class="highlight">ผลงานวาด</span>
+          </h2>
+          <p class="section-desc">
+            บอร์ดจัดแสดงตัวอย่างผลงานวาดสไตล์คาเฟ่ คลิกที่ภาพเพื่อเปิดดูภาพขนาดใหญ่แบบ Lightbox ได้เลยค่ะ
+          </p>
+        </div>
+
+        <div class="gallery-board-frame reveal-on-scroll">
+          <!-- Filter Tabs -->
+          <div class="gallery-filter-tabs" id="galleryFilterTabs">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Gallery Cards Grid -->
+          <div class="gallery-grid" id="galleryGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Gallery Pagination Controls (ระบบแบ่งหน้าเมื่อผลงานเกินขีดจำกัด) -->
+          <div class="gallery-pagination" id="galleryPagination">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         QUEUE STATUS SECTION (ระบบดูคิวงาน)
+         ==================================================================== -->
+    <section class="section" id="queue">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <img src="assets/images/decor/decor-chef-running.png" alt="Chef Runner" class="section-decor-sticker sticker-queue-chef sticker-float-1" loading="lazy">
+          <div class="section-pill">
+            <i class="fa-solid fa-receipt"></i> Café Order Receipts & Queue
+          </div>
+          <h2 class="section-title">
+            สลิปออเดอร์ & <span class="highlight">สถานะคิวงาน</span>
+          </h2>
+          <p class="section-desc">
+            บัตรคิวและสลิปออเดอร์ร้านกาแฟ ติดตามขั้นตอนการปรุงผลงานอย่างโปร่งใส พร้อมสแตมป์สถานะแบบเรียลไทม์ค่ะ
+          </p>
+        </div>
+
+        <!-- Queue Summary Stats Bar -->
+        <div class="queue-stats-bar reveal-on-scroll">
+          <div class="queue-stat-card">
+            <div class="stat-icon total">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">คิวงานทั้งหมด</span>
+              <span class="stat-num" id="qStatTotal">0</span>
+            </div>
+          </div>
+
+          <div class="queue-stat-card">
+            <div class="stat-icon doing">
+              <i class="fa-solid fa-paintbrush"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">กำลังดำเนินงาน</span>
+              <span class="stat-num" id="qStatDoing">0</span>
+            </div>
+          </div>
+
+          <div class="queue-stat-card">
+            <div class="stat-icon waiting">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">รอเริ่มคิว</span>
+              <span class="stat-num" id="qStatWaiting">0</span>
+            </div>
+          </div>
+
+          <div class="queue-stat-card">
+            <div class="stat-icon done">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">เสร็จสิ้นแล้ว</span>
+              <span class="stat-num" id="qStatDone">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Status Filter Bar -->
+        <div class="queue-control-bar reveal-on-scroll">
+          <div class="queue-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input 
+              type="text" 
+              class="queue-search-input" 
+              id="queueSearchInput" 
+              placeholder="ค้นหาด้วยชื่อผู้จอง, หรือหมายเลขคิว (เช่น Q01, Facebook...)"
+            >
+          </div>
+
+          <div class="queue-filter-buttons">
+            <button class="btn-q-filter active" data-status="all">ทั้งหมด</button>
+            <button class="btn-q-filter" data-status="in-progress">กำลังวาด</button>
+            <button class="btn-q-filter" data-status="waiting">รอคิว</button>
+            <button class="btn-q-filter" data-status="completed">เสร็จแล้ว</button>
+          </div>
+        </div>
+
+        <!-- Queue Tickets Grid -->
+        <div class="queue-tickets-grid" id="queueTicketsGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Cute Café Stamp Card Feature (บัตรสะสมแต้มกาแฟ Allensama Café) -->
+        <div class="cafe-stamp-card reveal-on-scroll" id="loyaltyCardWrapper" style="position: relative;">
+          <img src="assets/images/decor/decor-dessert-cupcake.png" alt="Cupcake Reward" class="section-decor-sticker sticker-loyalty-cupcake sticker-float-2" loading="lazy">
+          <div class="stamp-card-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h3 class="stamp-card-title" style="margin: 0;">
+                  <i class="fa-solid fa-mug-saucer" style="color: var(--c-pink-deep);"></i> Allensama Coffee Loyalty Card
+                </h3>
+                <span style="background: rgba(255, 101, 132, 0.12); color: var(--c-pink-deep); font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 183, 197, 0.6);">
+                  <i class="fa-solid fa-stamp"></i> ประทับตราโดย บาริสต้า (อัลเลนซัง)
+                </span>
+              </div>
+              <p class="stamp-card-sub" style="margin-top: 4px;">บัตรสะสมแต้มกาแฟแห่งความสุข ☕ สั่งงานสะสมครบทุก 10 แก้ว รับฟรีภาพวาด Mini Chibi Limited Edition!</p>
+            </div>
+            <div style="background: var(--c-cream-base); border: 1.5px solid var(--c-cream-deep); padding: 5px 16px; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; color: var(--c-coffee-main); display: inline-flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-gift" style="color: var(--c-pink-accent);"></i> <span>Special Reward: Free Mini Art 🎁</span>
+            </div>
+          </div>
+
+          <!-- Customer Loyalty Lookup Bar -->
+          <div style="margin: 14px 0 16px; padding: 12px 16px; background: rgba(255, 255, 255, 0.85); border-radius: var(--radius-sm); border: 1.5px dashed #FFD8E0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-grow: 1; max-width: 450px;">
+              <span style="font-size: 0.88rem; font-weight: 600; color: var(--c-coffee-dark); white-space: nowrap;">
+                <i class="fa-solid fa-magnifying-glass" style="color: var(--c-pink-deep);"></i> เช็กแสตมป์ของคุณ:
+              </span>
+              <input type="text" id="storefrontLoyaltySearch" class="brief-input" placeholder="พิมพ์ชื่อลูกค้า (เช่น คุณ K, มิ้นท์)..." style="padding: 7px 14px; font-size: 0.85rem; border-radius: var(--radius-pill);">
+            </div>
+            <div id="storefrontLoyaltyStatusBadge" style="font-size: 0.85rem; font-weight: 700; color: var(--c-coffee-main);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Dynamic Stamp Grid -->
+          <div class="stamp-grid" id="storefrontStampGrid">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Congratulation Banner (Shown when 10/10) -->
+          <div id="storefrontLoyaltyRewardBanner" style="display: none; margin-top: 16px; padding: 12px 20px; background: linear-gradient(135deg, #FFF9E6 0%, #FFEAA7 100%); border-radius: var(--radius-sm); border: 1.5px solid #FFD166; color: #544038; font-weight: 600; font-size: 0.9rem; text-align: center; box-shadow: 0 4px 14px rgba(255, 209, 102, 0.25);">
+            🎉 <b>ยินดีด้วยค่ะ!</b> บัตรสะสมนี้ประทับตราครบ 10 ดวงแล้ว ทักแชทแจ้งอัลเลนซังเพื่อรับภาพวาด <b>Mini Chibi ฟรี</b> ได้เลยนะคะ! 🐾💖
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT / INQUIRY SECTION (มุมสอบถาม)
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        
+        <div class="section-header reveal-on-scroll">
+          <img src="assets/images/decor/decor-chef-cherry.png" alt="Chef Welcome" class="section-decor-sticker sticker-contact-chef sticker-float-3" loading="lazy">
+          <div class="section-pill">
+            <i class="fa-solid fa-clipboard-check"></i> Café Order Counter
+          </div>
+          <h2 class="section-title">
+            เคาน์เตอร์สั่งงาน <span class="highlight">& ปรึกษาบาริสต้า</span>
+          </h2>
+          <p class="section-desc">
+            สั่งเครื่องดื่มและผลงานภาพวาดกับอัลเลนซังโดยตรง หรือใช้ใบจดออเดอร์ (Brief Helper) เพื่อส่งบรีฟในแชทได้ทันทีค่ะ ♡
+          </p>
+        </div>
+
+        <div class="contact-cafe-card reveal-on-scroll">
+          <div class="contact-layout">
+            
+            <!-- Left: Official Social Links & Invitation -->
+            <div class="contact-info-col">
+              <div class="contact-invitation-card">
+                <h3 style="font-family: var(--font-display); font-size: 1.45rem; color: var(--c-coffee-dark); margin-bottom: 8px;">
+                  ทักหาอัลเลนซังเพื่อเริ่มสั่งงานได้เลยนะคะ 💌
+                </h3>
+                <p>
+                  ยินดีให้คำแนะนำและตอบทุกข้อสงสัยเลยค่ะ อยากได้ภาพสไตล์ไหน โทนสีอะไร สามารถส่งภาพตัวอย่างหรือไอเดียมาพูดคุยกันก่อนได้เลยนะคะ ♡
+                </p>
+              </div>
+
+              <!-- Social Direct Buttons -->
+              <div class="social-buttons-list">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/search/top?q=KumaSama" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                  <div class="social-btn-left">
+                    <div class="social-btn-icon">
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </div>
+                    <div>
+                      <div style="font-weight: 700;">Facebook: KumaSama</div>
+                      <div style="font-size: 0.8rem; opacity: 0.85;">ทักแชท Inbox สอบถามคิวงาน</div>
+                    </div>
+                  </div>
+                  <span class="social-btn-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/isabe_1223" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                  <div class="social-btn-left">
+                    <div class="social-btn-icon">
+                      <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                      <div style="font-weight: 700;">Instagram: isabe_1223</div>
+                      <div style="font-size: 0.8rem; opacity: 0.85;">ชมสตอรี่ & ผลงานอัปเดตใหม่</div>
+                    </div>
+                  </div>
+                  <span class="social-btn-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+
+                <!-- X / Twitter -->
+                <a href="https://x.com/AllenSama" target="_blank" rel="noopener noreferrer" class="social-btn twitter">
+                  <div class="social-btn-left">
+                    <div class="social-btn-icon">
+                      <i class="fa-brands fa-x-twitter"></i>
+                    </div>
+                    <div>
+                      <div style="font-weight: 700;">X (Twitter): AllenSama</div>
+                      <div style="font-size: 0.8rem; opacity: 0.85;">ส่ง DM พูดคุย & สอบถามคิว</div>
+                    </div>
+                  </div>
+                  <span class="social-btn-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Quick Brief Copy Generator (ช่วยลูกค้าสรุปบรีฟ) -->
+            <div class="brief-generator-card">
+              <h3 class="brief-card-title">
+                <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--c-pink-deep);"></i>
+                ผู้ช่วยสรุปข้อความบรีฟ (Brief Helper)
+              </h3>
+              <p class="brief-card-sub">
+                เลือกรายละเอียดเบื้องต้น แล้วกดคัดลอกนำไปส่งในแชทหาอัลเลนซังได้ทันที สะดวก รวดเร็วค่ะ ✨
+              </p>
+
+              <div class="brief-input-group">
+                <label class="brief-label" for="briefMenuType">1. ประเภทงานที่สนใจ:</label>
+                <select class="brief-select" id="briefMenuType">
+                  <option value="Chibi / SD Style">Chibi / SD Style (สไตล์จิบิ)</option>
+                  <option value="Bust-up / Headshot">Bust-up / Headshot (ครึ่งตัวบน)</option>
+                  <option value="Half Body">Half Body (ครึ่งตัว)</option>
+                  <option value="Full Body">Full Body (เต็มตัว)</option>
+                  <option value="Character Design">Character & Mascot Design (ออกแบบตัวละคร)</option>
+                </select>
+              </div>
+
+              <div class="brief-input-group">
+                <label class="brief-label" for="briefCharCount">2. จำนวนตัวละคร:</label>
+                <select class="brief-select" id="briefCharCount">
+                  <option value="1 ตัว">1 ตัวละคร</option>
+                  <option value="2 ตัว (คู่)">2 ตัวละคร (คู่)</option>
+                  <option value="3 ตัวขึ้นไป">3 ตัวขึ้นไป (Group)</option>
+                </select>
+              </div>
+
+              <div class="brief-input-group">
+                <label class="brief-label" for="briefBg">3. พื้นหลังที่ต้องการ:</label>
+                <select class="brief-select" id="briefBg">
+                  <option value="พื้นหลังใส / สีพาสเทลเรียบง่าย (ฟรี)">พื้นหลังใส / สีพาสเทลเรียบง่าย (ฟรี)</option>
+                  <option value="มีของตกแต่งสไตล์คาเฟ่ (แก้วกาแฟ, ขนม, หัวใจ)">มีของตกแต่งสไตล์คาเฟ่ (แก้วกาแฟ, ขนม, หัวใจ)</option>
+                  <option value="ฉากหลังเต็มรูปแบบ (Full Background)">ฉากหลังเต็มรูปแบบ (Full Background)</option>
+                </select>
+              </div>
+
+              <div class="brief-input-group">
+                <label class="brief-label" for="briefUsage">4. รูปแบบการนำไปใช้:</label>
+                <select class="brief-select" id="briefUsage">
+                  <option value="ส่วนบุคคล (Personal Use: ภาพโปรไฟล์, ของขวัญ)">ส่วนบุคคล (Personal Use: ภาพโปรไฟล์, ของขวัญ)</option>
+                  <option value="เชิงพาณิชย์ (Commercial Use: สินค้า, สตรีมเมอร์, ช่องยูทูบ)">เชิงพาณิชย์ (Commercial Use: สินค้า, สตรีมเมอร์, ช่องยูทูบ)</option>
+                </select>
+              </div>
+
+              <div class="brief-input-group">
+                <label class="brief-label" for="briefNote">5. รายละเอียดเพิ่มเติม (ถ้ามี):</label>
+                <input type="text" class="brief-input" id="briefNote" placeholder="เช่น โทนสีชมพูครีม, มีแมวน้อย, เสื้อคลุมคาเฟ่">
+              </div>
+
+              <button class="btn btn-primary btn-copy-brief" id="btnCopyBrief">
+                <i class="fa-solid fa-copy"></i> คัดลอกข้อความสำหรับทักแชท
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="footer-logo-title">
+            Allen<span>sama</span> Café
+          </div>
+          <p class="footer-bio">
+            สตูดิโอรับวาดภาพคอมมิชชั่นสไตล์ Aesthetic Pastel Café อบอุ่น สบายตา และใส่ใจทุกรายละเอียด โดย อัลเลนซัง (แบมแบม) ยินดีต้อนรับทุกท่านค่ะ ♡
+          </p>
+          <div style="margin-top: 6px; font-size: 0.85rem; color: var(--c-coffee-soft);">
+            <i class="fa-solid fa-heart" style="color: var(--c-pink-accent);"></i> ขอบคุณที่แวะมาจิบกาแฟและชมผลงานนะคะ
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-links-title">เมนูนำทาง</h4>
+          <ul class="footer-links-list">
+            <li><a href="#home">หน้าแรก (Home)</a></li>
+            <li><a href="#menu">ราคา Commission</a></li>
+            <li><a href="#gallery">แกลเลอรีผลงาน</a></li>
+            <li><a href="#queue">สถานะคิวงาน</a></li>
+            <li><a href="#contact">ช่องทางติดต่อ</a></li>
+            <li><a href="admin.html" style="color: var(--c-pink-accent); font-weight: 600;"><i class="fa-solid fa-lock"></i> หลังบ้านแอดมิน</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-links-title">ช่องทางติดต่อร้าน</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://www.facebook.com/search/top?q=KumaSama" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> Facebook: KumaSama</a></li>
+            <li><a href="https://www.instagram.com/isabe_1223" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram: isabe_1223</a></li>
+            <li><a href="https://x.com/AllenSama" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i> X (Twitter): AllenSama</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 <strong>Allensama</strong> by อัลเลนซัง (แบมแบม). All Rights Reserved. Crafted with love & pastel vibes ♡</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       LIGHTBOX MODAL
+       ==================================================================== -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="ดูภาพผลงานขนาดใหญ่">
+    <div class="lightbox-content-box">
+      <button class="lightbox-close-btn" id="lightboxClose" aria-label="ปิดหน้าต่างภาพ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="lightbox-img-wrap">
+        <button class="lightbox-nav-btn prev" id="lightboxPrev" aria-label="ภาพก่อนหน้า">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img src="" alt="" id="lightboxImg">
+        <button class="lightbox-nav-btn next" id="lightboxNext" aria-label="ภาพถัดไป">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="lightbox-meta-bar">
+        <span class="gallery-card-cat" id="lightboxCategory">CATEGORY</span>
+        <h3 class="lightbox-title" id="lightboxTitle">Artwork Title</h3>
+        <p class="lightbox-desc" id="lightboxDesc">Artwork description will be displayed here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js?v=2.5.3"></script>
+  <script src="js/bgm.js?v=2.5.3"></script>
+  <script src="js/mascot.js?v=2.5.3"></script>
+  <script src="js/gallery.js?v=2.5.3"></script>
+  <script src="js/queue.js?v=2.5.3"></script>
+  <script src="js/app.js?v=2.5.3"></script>
+
+</body>
+</html>

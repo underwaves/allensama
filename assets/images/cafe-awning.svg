@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" width="100%" height="80" preserveAspectRatio="none">
+  <defs>
+    <filter id="awningShadow" x="0" y="0" width="100%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#805040" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  
+  <g filter="url(#awningShadow)">
+    <!-- 12 Scalloped Stripes alternating Pink and Butter Yellow -->
+    <!-- 1. Pink -->
+    <path d="M0,0 L100,0 L100,55 Q50,78 0,55 Z" fill="#FFB7C5"/>
+    <path d="M0,0 L100,0 L100,55 Q50,78 0,55 Z" fill="url(#pinkG)" opacity="0.3"/>
+    <!-- 2. Yellow -->
+    <path d="M100,0 L200,0 L200,55 Q150,78 100,55 Z" fill="#FFEAA7"/>
+    <!-- 3. Pink -->
+    <path d="M200,0 L300,0 L300,55 Q250,78 200,55 Z" fill="#FFB7C5"/>
+    <!-- 4. Yellow -->
+    <path d="M300,0 L400,0 L400,55 Q350,78 300,55 Z" fill="#FFEAA7"/>
+    <!-- 5. Pink -->
+    <path d="M400,0 L500,0 L500,55 Q450,78 400,55 Z" fill="#FFB7C5"/>
+    <!-- 6. Yellow -->
+    <path d="M500,0 L600,0 L600,55 Q550,78 500,55 Z" fill="#FFEAA7"/>
+    <!-- 7. Pink -->
+    <path d="M600,0 L700,0 L700,55 Q650,78 600,55 Z" fill="#FFB7C5"/>
+    <!-- 8. Yellow -->
+    <path d="M700,0 L800,0 L800,55 Q750,78 700,55 Z" fill="#FFEAA7"/>
+    <!-- 9. Pink -->
+    <path d="M800,0 L900,0 L900,55 Q850,78 800,55 Z" fill="#FFB7C5"/>
+    <!-- 10. Yellow -->
+    <path d="M900,0 L1000,0 L1000,55 Q950,78 900,55 Z" fill="#FFEAA7"/>
+    <!-- 11. Pink -->
+    <path d="M1000,0 L1100,0 L1100,55 Q1050,78 1000,55 Z" fill="#FFB7C5"/>
+    <!-- 12. Yellow -->
+    <path d="M1100,0 L1200,0 L1200,55 Q1150,78 1100,55 Z" fill="#FFEAA7"/>
+
+    <!-- Bottom trim line -->
+    <path d="M0,5 Q50,2 100,5 Q150,2 200,5 Q250,2 300,5 Q350,2 400,5 Q450,2 500,5 Q550,2 600,5 Q650,2 700,5 Q750,2 800,5 Q850,2 900,5 Q950,2 1000,5 Q1050,2 1100,5 Q1150,2 1200,5" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.6"/>
+  </g>
+</svg>

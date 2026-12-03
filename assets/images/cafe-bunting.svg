@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 60" width="100%" height="40" preserveAspectRatio="none">
+  <path d="M0,8 Q250,22 500,8 Q750,22 1000,8" fill="none" stroke="#D4A373" stroke-width="2.5" stroke-dasharray="4 2"/>
+  <!-- Flags -->
+  <!-- Flag 1 Pink -->
+  <polygon points="50,11 90,13 70,52" fill="#FFB7C5"/>
+  <!-- Flag 2 Yellow -->
+  <polygon points="130,14 170,16 150,55" fill="#FFEAA7"/>
+  <!-- Flag 3 Pink Dot -->
+  <polygon points="210,17 250,18 230,56" fill="#FFCCD5"/>
+  <!-- Flag 4 Yellow -->
+  <polygon points="290,18 330,17 310,55" fill="#FFF3B0"/>
+  <!-- Flag 5 Pink -->
+  <polygon points="370,16 410,14 390,52" fill="#FFAAA6"/>
+  <!-- Flag 6 Yellow -->
+  <polygon points="450,12 490,10 470,48" fill="#FFEAA7"/>
+  <!-- Flag 7 Pink -->
+  <polygon points="530,10 570,12 550,48" fill="#FFB7C5"/>
+  <!-- Flag 8 Yellow -->
+  <polygon points="610,14 650,16 630,52" fill="#FFEAA7"/>
+  <!-- Flag 9 Pink -->
+  <polygon points="690,17 730,18 710,55" fill="#FFCCD5"/>
+  <!-- Flag 10 Yellow -->
+  <polygon points="770,18 810,17 790,56" fill="#FFF3B0"/>
+  <!-- Flag 11 Pink -->
+  <polygon points="850,16 890,14 870,52" fill="#FFAAA6"/>
+  <!-- Flag 12 Yellow -->
+  <polygon points="930,12 970,10 950,48" fill="#FFEAA7"/>
+</svg>
